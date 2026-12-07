@@ -12,8 +12,11 @@ permissionset 50400 "BP COST CLOSE USER"
         table "BP Cost Close Item" = X,
         tabledata "BP Cost Close Item" = R,
         table "BP Cost Close Summary" = X,
+        table "BP Cost Close Balance" = X,
         page "BP Cost Close Case" = X,
         page "BP Cost Close Entries" = X,
         page "BP Cost Close Summary" = X,
-        codeunit "BP Cost Close Mgt." = X;
+        page "BP Cost Close Balances" = X,
+        codeunit "BP Cost Close Mgt." = X,
+        codeunit "BP Cost Close Balance Mgt." = X;
 }

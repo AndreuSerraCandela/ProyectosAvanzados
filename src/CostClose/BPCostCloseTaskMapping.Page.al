@@ -76,6 +76,21 @@ page 50404 "BP Cost Close Task Mapping"
                     UpdateMapping('', '');
                 end;
             }
+            action(ImportMappings)
+            {
+                Caption = 'Importar equivalencias TSV';
+                Image = ImportExcel;
+                AccessByPermission = codeunit "BP Cost Close Mapping Import" = X;
+                ToolTip = 'Importa equivalencias para este proyecto desde un TSV UTF-8. Crea las partidas que falten y no sustituye las asignaciones existentes.';
+
+                trigger OnAction()
+                var
+                    MappingImport: Codeunit "BP Cost Close Mapping Import";
+                begin
+                    MappingImport.Import(Project."No.");
+                    CurrPage.Update(false);
+                end;
+            }
         }
     }
 

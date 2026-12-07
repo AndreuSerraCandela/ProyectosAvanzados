@@ -3,6 +3,66 @@
   <file datatype="xml" source-language="en-US" target-language="en-US" original="Proyectos_Avanzados">
     <body>
       <group id="body">
+        <trans-unit id="Table 4025914283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Saldo de compra para liquidación de coste</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 4198939294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Divisa del documento</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Currency Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 2173359485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Importe original del documento</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Document Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>N.º documento</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 1418426729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>N.º movs. proyecto</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Entry Count - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 4054346127 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Coste del proyecto (DL)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Posted Cost (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 3710982960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fecha registro</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Posting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 1121490162 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>N.º mov. proyecto sin vínculo</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Project Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 2975378708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Saldo del documento al corte</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Remaining Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Estado al corte</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 2789873217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>N.º mov. proveedor</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Vendor Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4025914283 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>N.º proveedor</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Balance - Field Vendor No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1688387893 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Expediente de liquidación de coste de BePremiere</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -108,6 +168,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BP Cost Close Summary - Field Posted Cost (LCY) - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1784887354 - NamedType 1563409769" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fila %1: la tarea %2 aparece más de una vez.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = número de fila, %2 = número de tarea</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Cost Close Mapping Import - NamedType DuplicateTaskErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1784887354 - NamedType 3777985252" size-unit="char" translate="yes" xml:space="preserve">
+          <source>El fichero no contiene equivalencias.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Cost Close Mapping Import - NamedType EmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1784887354 - NamedType 2564551424" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Equivalencias (*.tsv;*.txt)|*.tsv;*.txt</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Cost Close Mapping Import - NamedType FileFilterLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1784887354 - NamedType 685363742" size-unit="char" translate="yes" xml:space="preserve">
+          <source>La primera fila del fichero debe contener Proyecto, Tarea, Capítulo, Partida y Descripción, separados por tabuladores (UTF-8).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Cost Close Mapping Import - NamedType HeaderErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1784887354 - NamedType 3907048935" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Equivalencias asignadas: %1. Equivalencias sin cambios: %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = asignadas, %2 = sin cambios</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Cost Close Mapping Import - NamedType ImportedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1784887354 - NamedType 3419509450" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fila %1: revisa las cinco columnas y comprueba que Proyecto coincide con el expediente.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = número de fila</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Cost Close Mapping Import - NamedType InvalidRowErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1784887354 - NamedType 2525454475" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fila %1: %2 no es una tarea de registro del proyecto %3.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = número de fila, %2 = número de tarea, %3 = número de proyecto</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Cost Close Mapping Import - NamedType InvalidTaskErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1784887354 - NamedType 2981755771" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fila %1: la tarea %2 ya tiene otra equivalencia. Revísala en la lista antes de importar.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = número de fila, %2 = número de tarea</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Cost Close Mapping Import - NamedType MappingExistsErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2200031225 - NamedType 3791449231" size-unit="char" translate="yes" xml:space="preserve">
           <source>La liquidación de coste de BePremiere no está activada en esta empresa.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -122,6 +222,96 @@
           <source>Sin equivalencia</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Cost Close Mgt. - NamedType UnmappedLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Saldos de compras al corte</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - NamedType 1521113916" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Proyecto %1 · Corte %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = número de proyecto; %2 = fecha de corte</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - NamedType CaseCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - NamedType 300919773" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Abre los saldos de compras desde un expediente de liquidación de coste.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - NamedType OpenFromCaseErr</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 4198939294 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica la divisa del documento vinculado. Si está vacía en una compra vinculada, el importe está en moneda local.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Currency Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 2173359485 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica el importe original de todo el documento, en su divisa. Incluye importes ajenos al proyecto si el documento es compartido. Las facturas suelen ser positivas y los abonos, negativos.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Document Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica el documento de origen. Se muestra una fila por movimiento de proveedor vinculado y una por movimiento de proyecto sin vínculo confirmado.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 1418426729 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica cuántos movimientos de proyecto están incluidos en el coste de esta fila.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Entry Count - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 4054346127 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica solo el coste imputado al proyecto, en moneda local. No es el importe pagado ni el saldo del documento.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Posted Cost (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 3710982960 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica la fecha de registro del documento o del movimiento de proyecto sin vínculo.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Posting Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 1121490162 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica el movimiento de proyecto de las filas sin vínculo de compra confirmado.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Project Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 2975378708 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica el saldo de todo el documento al corte, en su divisa. Si el estado es Sin saldo pendiente, el importe es cero. En los movimientos sin vínculo, no se conoce.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Remaining Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica si se ha comprobado el vínculo con un documento de compra y si tiene saldo al corte. Un saldo cero no acredita el pago.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 2789873217 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica el movimiento de proveedor vinculado.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Vendor Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Control 1527594213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indica el proveedor del documento de compra. Queda vacío en los movimientos sin vínculo confirmado.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Control Vendor No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Action 1484577062 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Abre los movimientos detallados de proveedor hasta la fecha de corte. Incluye el importe inicial, aplicaciones, ajustes y desliquidaciones. No equivale a un justificante de pago.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Action DetailedEntries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Action 1484577062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Detalle de proveedor al corte</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Action DetailedEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Action 1757060769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Abre solamente los movimientos de proyecto que forman el coste de esta fila.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Action SourceEntries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811134070 - Action 1757060769 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Movimientos de origen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Balances - Action SourceEntries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1688387893 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Expediente de liquidación de coste de BePremiere</source>
@@ -192,6 +382,16 @@
           <source>Coste por capítulo y partida</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Case - Action CostSummary - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1688387893 - Action 2162157946 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulta el saldo de los documentos de compra vinculados y los movimientos sin vínculo confirmado. No acredita pagos ni modifica los movimientos.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Case - Action PurchaseBalances - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1688387893 - Action 2162157946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Saldos de compras al corte</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Case - Action PurchaseBalances - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1688387893 - Action 1757060769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Abre los movimientos de uso del proyecto incluidos en la conciliación.</source>
@@ -398,6 +598,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Task Mapping - Action ClearItem - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2068907370 - Action 2782994678 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Importa equivalencias para este proyecto desde un TSV UTF-8. Crea las partidas que falten y no sustituye las asignaciones existentes.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Task Mapping - Action ImportMappings - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2068907370 - Action 2782994678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Importar equivalencias TSV</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Cost Close Task Mapping - Action ImportMappings - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1863770389 - Action 1607993437 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
           <source>Abre o crea el expediente de liquidación de coste del proyecto.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -427,6 +637,21 @@
           <source>Cód. partida de liquidación</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BP Cost Close Job Task - Field BP Cost Item Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1603168898 - EnumValue 3199950471 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sin saldo pendiente</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Cost Close Balance State - EnumValue No Outstanding Balance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1603168898 - EnumValue 1618462454 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Con saldo pendiente</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Cost Close Balance State - EnumValue Outstanding - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1603168898 - EnumValue 1898627660 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sin vínculo de compra confirmado</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Cost Close Balance State - EnumValue Unconfirmed Link - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 987730188 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Administrador de liquidación de coste de BePremiere</source>

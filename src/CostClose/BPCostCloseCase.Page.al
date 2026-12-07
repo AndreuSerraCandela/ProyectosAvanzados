@@ -96,6 +96,21 @@ page 50401 "BP Cost Close Case"
                     Summary.Run();
                 end;
             }
+            action(PurchaseBalances)
+            {
+                Caption = 'Saldos de compras al corte';
+                Image = VendorLedger;
+                ToolTip = 'Consulta el saldo de los documentos de compra vinculados y los movimientos sin vínculo confirmado. No acredita pagos ni modifica los movimientos.';
+
+                trigger OnAction()
+                var
+                    Balances: Page "BP Cost Close Balances";
+                begin
+                    CurrPage.SaveRecord();
+                    Balances.SetCase(Rec."Project Id");
+                    Balances.Run();
+                end;
+            }
             action(TaskMapping)
             {
                 Caption = 'Equivalencias de tareas';
@@ -126,6 +141,9 @@ page 50401 "BP Cost Close Case"
             {
             }
             actionref(SourceEntries_Promoted; SourceEntries)
+            {
+            }
+            actionref(PurchaseBalances_Promoted; PurchaseBalances)
             {
             }
         }

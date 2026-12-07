@@ -29,16 +29,30 @@
 - **Instalación en sandbox:** 1.0.3.74 completada el 07/12/2026 en `UP_AFFILMS_290926`, desde Administración de extensiones con **Versión actual / Agregar**. Paquete `%TEMP%\BePremiere-F0-29.1-30c5ed4\MaybeCloud_Proyectos_Avanzados_1.0.3.74.app`, SHA-256 `73F3B2B7AE36EB69BBE9E70AD0950142EDD76C3091152202E7BFEC42FB4B36A8`. No se alteró `launch.json` ni se publicó a producción o al buzón.
 - **Verificación funcional:** en `029 La Noche Cerrada La Película`, el expediente, catálogo, equivalencias, resumen y detalle se comprobaron en español. `BP-LIQ-PILOTO` pasó de 100.000 € / 4 movimientos a **124.000 € / 8** tras registrar cuatro facturas ficticias. Cuadra entre ficha de proyecto, expediente y desglose: 104.000 € de Realización, 10.000 € de Generales, 8.000 € de Publicidad y 2.000 € de Copias. Se verificaron el desglose de cada fila, el abono negativo, la asignación y retirada de equivalencias y el corte previo vacío. Estado final: corte `07/12/2026`, las cinco tareas clasificadas. Facturas y movimientos en `LIQ-02b` de [TRAZABILIDAD.md](TRAZABILIDAD.md). Pendiente la prueba de permisos por perfil.
 
+## F1c — Equivalencias del proyecto 029
+
+- **Implementación y versión de sandbox:** 1.0.3.75. El administrador puede cargar equivalencias TSV de un solo proyecto, con validación de tareas, partidas y conflictos. No actualiza movimientos ni sobrescribe asignaciones distintas. BC 27.5 y 29.1 ES: 0 errores, 35 avisos heredados. Paquete `%TEMP%\BePremiere-F0-29.1-30c5ed4\MaybeCloud_Proyectos_Avanzados_1.0.3.75.app`, SHA-256 `3C7CA16BA74D3E0F0B75201B5C7F79A92CC9870521227B52F1F82BA9040A7EEF`. Instalación PTE completada en `UP_AFFILMS_290926`, **Versión actual / Agregar**; sin buzón ni producción.
+- **Verificación funcional:** se configuró el propio `029` «La noche cerrada» en el sandbox. Corte `07/12/2026`, **58 equivalencias** cargadas y al repetir **58 sin cambios**. De **739.390,13 € / 115 movimientos**, **590.491,06 € / 69** quedaron clasificados y **148.899,07 € / 46** siguen «Sin equivalencia» por ocho tareas dudosas. Se comprobó el desglose y la navegación hasta los movimientos. No se modificaron los apuntes. Véase `LIQ-02d` en [TRAZABILIDAD.md](TRAZABILIDAD.md).
+
+## F2a — Saldos de compras al corte
+
+- **Implementación:** 1.0.3.76. Nueva consulta en el expediente: una fila por movimiento de proveedor vinculado a factura o abono, sin duplicar saldos ni coste por líneas o aplicaciones; los movimientos sin vínculo confirmado siguen visibles. El saldo es del documento completo y en su divisa; el coste es solo del proyecto y en moneda local. La consulta abre el detalle estándar de proveedor hasta el corte y los movimientos de proyecto. No registra, liquida, recategoriza ni guarda resultados.
+- **Compilación:** BC 27.5 y 29.1 ES, 0 errores y 35 avisos heredados. CodeCop, UICop y PTE Cop sin diagnósticos de Liquidación. Paquete `%TEMP%\BePremiere-F0-29.1-30c5ed4\MaybeCloud_Proyectos_Avanzados_1.0.3.76.app`, SHA-256 `EB24B28E829D66E41B8B7D5F7381440BA1BE0156421F56C7547A4E702026F6BC`.
+- **Instalación:** 1.0.3.76 PTE, **Completado** en `UP_AFFILMS_290926` el `07/12/2026`, **Versión actual / Agregar**. Sin publicación a producción ni buzón.
+- **Verificación funcional:** en `BP-LIQ-PILOTO` se conservan **124.000 € / 8 movimientos**, con **24.000 €** pendientes en cuatro facturas. Nómina y SS quedan sin vínculo de compra, no como deuda de proveedor. En `BP-REG05-AUTO`, una factura de dos líneas y una desliquidación aparece una vez: **1.000 € de coste y 600 € pendientes**, con navegación a las dos líneas. En el `029` se abrió la consulta, se vieron los tres estados y se comprobó el detalle de una factura histórica. Se mantuvo su corte original. Casos y referencias en `LIQ-03a` de [TRAZABILIDAD.md](TRAZABILIDAD.md). El saldo cero no acredita el pago.
+
 ### Siguiente paso exacto
 
-1. Retomar F2 en el mismo expediente: contrastar el saldo y las aplicaciones a la fecha de corte con la evidencia de pago, separando las compras, nómina y SS. No repetir registros ni pagos anteriores. Actualmente están pendientes las cuatro facturas nuevas (24.000 €) y los 7.000 € de SS. Conciliar la SS y preparar las compras de F2 antes de intentar reproducir el supuesto que deja pendiente solo la factura de 4.000 €.
+Usar `BP-LIQ-PILOTO` (124.000 €) para las pruebas de evidencia y límites. En el `029`, revisar las ocho tareas dudosas cuando se disponga del soporte funcional; no contabilizar nuevos pagos contra sus movimientos reales para ensayar el cierre.
+
+1. Retomar F2 con la evidencia de pago: identificar contrapartida y justificante, distinguir pagos, abonos y desliquidaciones, y conciliar nómina y SS por su circuito propio. No repetir registros ni pagos anteriores. Actualmente están pendientes las cuatro facturas nuevas (24.000 €) y los 7.000 € de SS. Conciliar la SS y preparar las compras de F2 antes de reproducir el supuesto que deja pendiente solo la factura de 4.000 €.
 2. Probar el primer límite configurable de gastos generales (`LIQ-04`) sobre esa base. **117.000 €** para F2 y **121.280 €** para F3 siguen siendo resultados esperados, no comprobados.
 3. Por separado, reproducir `REG-06` con otra factura ficticia y capturar la pila del duplicado en vista previa. Las variantes con impuestos, divisa o efectos, el circuito bancario y el pago de una nómina con IRPF siguen sin probarse.
 
 ## Fases
 
 - **F0 — Controles y bitácora:** registro de compra, abono, nómina y aplicaciones de proveedor verificados. Pago de empleado sin IRPF conciliado; recálculo histórico, aplicación automática y desliquidación de compras verificados en los casos descritos. Vista previa multilínea pendiente de diagnóstico.
-- **F1 — Expediente y conciliación:** verificados en sandbox los 124.000 € registrados, el desglose por partida y la navegación a sus movimientos.
+- **F1 — Expediente y conciliación:** piloto sintético de 124.000 € y proyecto `029` de 739.390,13 € verificados en sandbox, con desglose y navegación a sus movimientos.
 - **F2 — Evidencia de pago y primer límite:** reproducir los 117.000 € computables del supuesto; explicar pendiente y exceso sin confundir asignación de pago con justificante.
 - **F3 — Excel y revisiones:** generar el dossier y demostrar que un pago posterior no cambia una revisión ya cerrada.
 - **Derechos:** sigue en alcance del proyecto general, en entregas independientes de este primer recorrido de Liquidación.

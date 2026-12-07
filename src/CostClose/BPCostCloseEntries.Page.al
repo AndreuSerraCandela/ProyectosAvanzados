@@ -78,18 +78,28 @@ page 50402 "BP Cost Close Entries"
     var
         CostCloseCase: Record "BP Cost Close Case";
         CostClose: Codeunit "BP Cost Close Mgt.";
+        BalanceMgt: Codeunit "BP Cost Close Balance Mgt.";
     begin
         CostClose.CheckEnabled();
         if not CostCloseCase.Get(CaseProjectId) then
             Error(OpenFromCaseErr);
 
-        if FilterBySummaryGroup then
-            CostCloseCase."Cut-off Date" := SummaryCutOffDate;
+        if FilterBySummaryGroup or FilterByBalanceGroup then
+            CostCloseCase."Cut-off Date" := DetailCutOffDate;
         Rec.FilterGroup(2);
         CostClose.SetSourceFilters(Rec, CostCloseCase);
+        if FilterByBalanceGroup then
+            if BalanceProjectEntryNo <> 0 then
+                Rec.SetRange("Entry No.", BalanceProjectEntryNo)
+            else begin
+                Rec.SetRange("Document No.", BalanceDocumentNo);
+                Rec.SetRange("Posting Date", BalancePostingDate);
+            end;
         Rec.FilterGroup(0);
         if FilterBySummaryGroup then
             CostClose.MarkSummaryEntries(Rec, SummaryChapterCode, SummaryItemCode);
+        if FilterByBalanceGroup and (BalanceVendorEntryNo <> 0) then
+            BalanceMgt.MarkDocumentSource(Rec, BalanceVendorEntryNo);
     end;
 
     procedure SetCase(ProjectId: Guid)
@@ -101,16 +111,32 @@ page 50402 "BP Cost Close Entries"
     begin
         SetCase(ProjectId);
         FilterBySummaryGroup := true;
-        SummaryCutOffDate := CutOffDate;
+        DetailCutOffDate := CutOffDate;
         SummaryChapterCode := ChapterCode;
         SummaryItemCode := ItemCode;
     end;
 
+    internal procedure SetBalanceGroup(ProjectId: Guid; CutOffDate: Date; Balance: Record "BP Cost Close Balance")
+    begin
+        SetCase(ProjectId);
+        FilterByBalanceGroup := true;
+        DetailCutOffDate := CutOffDate;
+        BalanceVendorEntryNo := Balance."Vendor Entry No.";
+        BalanceProjectEntryNo := Balance."Project Entry No.";
+        BalanceDocumentNo := Balance."Document No.";
+        BalancePostingDate := Balance."Posting Date";
+    end;
+
     var
         CaseProjectId: Guid;
+        DetailCutOffDate: Date;
         FilterBySummaryGroup: Boolean;
-        SummaryCutOffDate: Date;
         SummaryChapterCode: Code[20];
         SummaryItemCode: Code[20];
+        FilterByBalanceGroup: Boolean;
+        BalanceVendorEntryNo: Integer;
+        BalanceProjectEntryNo: Integer;
+        BalanceDocumentNo: Code[20];
+        BalancePostingDate: Date;
         OpenFromCaseErr: Label 'Abre los movimientos de origen desde un expediente de liquidación de coste.';
 }

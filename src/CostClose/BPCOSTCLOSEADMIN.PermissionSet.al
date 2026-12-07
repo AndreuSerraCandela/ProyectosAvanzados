@@ -11,6 +11,7 @@ permissionset 50401 "BP COST CLOSE ADMIN"
         tabledata "BP Cost Close Setup" = IM,
         tabledata "BP Cost Close Item" = IM,
         tabledata "Job Task" = m,
+        codeunit "BP Cost Close Mapping Import" = X,
         page "BP Cost Close Setup" = X,
         page "BP Cost Close Items" = X,
         page "BP Cost Close Task Mapping" = X;
