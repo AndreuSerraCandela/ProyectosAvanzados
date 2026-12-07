@@ -97,7 +97,10 @@ page 50402 "BP Cost Close Entries"
             end;
         Rec.FilterGroup(0);
         if FilterBySummaryGroup then
-            CostClose.MarkSummaryEntries(Rec, SummaryChapterCode, SummaryItemCode);
+            if UseReclassifiedItems then
+                CostClose.MarkAnalysisEntries(Rec, CostCloseCase, SummaryChapterCode, SummaryItemCode)
+            else
+                CostClose.MarkSummaryEntries(Rec, SummaryChapterCode, SummaryItemCode);
         if FilterByBalanceGroup and (BalanceVendorEntryNo <> 0) then
             BalanceMgt.MarkDocumentSource(Rec, BalanceVendorEntryNo);
     end;
@@ -116,6 +119,12 @@ page 50402 "BP Cost Close Entries"
         SummaryItemCode := ItemCode;
     end;
 
+    internal procedure SetAnalysisGroup(ProjectId: Guid; CutOffDate: Date; ChapterCode: Code[20]; ItemCode: Code[20])
+    begin
+        SetSummaryGroup(ProjectId, CutOffDate, ChapterCode, ItemCode);
+        UseReclassifiedItems := true;
+    end;
+
     internal procedure SetBalanceGroup(ProjectId: Guid; CutOffDate: Date; Balance: Record "BP Cost Close Balance")
     begin
         SetCase(ProjectId);
@@ -131,6 +140,7 @@ page 50402 "BP Cost Close Entries"
         CaseProjectId: Guid;
         DetailCutOffDate: Date;
         FilterBySummaryGroup: Boolean;
+        UseReclassifiedItems: Boolean;
         SummaryChapterCode: Code[20];
         SummaryItemCode: Code[20];
         FilterByBalanceGroup: Boolean;

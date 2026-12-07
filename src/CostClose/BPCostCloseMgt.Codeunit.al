@@ -115,6 +115,36 @@ codeunit 50400 "BP Cost Close Mgt."
         ProjectEntry.SetCurrentKey("Job No.", "Job Task No.");
     end;
 
+    internal procedure MarkAnalysisEntries(var ProjectEntry: Record "Job Ledger Entry"; CostCloseCase: Record "BP Cost Close Case"; ChapterCode: Code[20]; ItemCode: Code[20])
+    var
+        Item: Record "BP Cost Close Item";
+        MappedItem: Record "BP Cost Close Item";
+        DateRuleMgt: Codeunit "BP Cost Close Date Rule Mgt.";
+        PreviousTaskNo: Code[20];
+        DateTrace: Text[250];
+        FirstEntry: Boolean;
+    begin
+        SortByTask(ProjectEntry);
+        ProjectEntry.SetLoadFields("Job No.", "Job Task No.", "Posting Date", "Document No.", "Document Line No.");
+        PreviousTaskNo := '';
+        FirstEntry := true;
+        if ProjectEntry.FindSet() then
+            repeat
+                if FirstEntry or (PreviousTaskNo <> ProjectEntry."Job Task No.") then begin
+                    ResolveItem(ProjectEntry, MappedItem);
+                    PreviousTaskNo := ProjectEntry."Job Task No.";
+                    FirstEntry := false;
+                end;
+                Item := MappedItem;
+                DateRuleMgt.Reclassify(ProjectEntry, CostCloseCase, Item, DateTrace);
+                if (Item."Chapter Code" = ChapterCode) and (Item."Item Code" = ItemCode) then
+                    ProjectEntry.Mark(true);
+            until ProjectEntry.Next() = 0;
+        ProjectEntry.SetLoadFields();
+        ProjectEntry.SetCurrentKey("Entry No.");
+        ProjectEntry.MarkedOnly(true);
+    end;
+
     internal procedure ResolveItem(ProjectEntry: Record "Job Ledger Entry"; var Item: Record "BP Cost Close Item")
     var
         Task: Record "Job Task";

@@ -15,5 +15,13 @@ permissionset 50401 "BP COST CLOSE ADMIN"
         codeunit "BP Cost Close Mapping Suggest" = X,
         page "BP Cost Close Setup" = X,
         page "BP Cost Close Items" = X,
-        page "BP Cost Close Task Mapping" = X;
+        page "BP Cost Close Task Mapping" = X,
+        tabledata "BP Cost Close Rule" = IMD,
+        tabledata "BP Cost Close Rule Base" = IMD,
+        tabledata "BP Cost Close Date Rule" = IMD,
+        page "BP Cost Close Rules" = X,
+        page "BP Cost Close Rule Card" = X,
+        page "BP Cost Close Rule Base Lines" = X,
+        page "BP Cost Close Date Rules" = X,
+        page "BP Cost Close Date Rule Card" = X;
 }
