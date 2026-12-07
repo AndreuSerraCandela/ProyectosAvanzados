@@ -115,7 +115,7 @@ codeunit 50400 "BP Cost Close Mgt."
         ProjectEntry.SetCurrentKey("Job No.", "Job Task No.");
     end;
 
-    local procedure ResolveItem(ProjectEntry: Record "Job Ledger Entry"; var Item: Record "BP Cost Close Item")
+    internal procedure ResolveItem(ProjectEntry: Record "Job Ledger Entry"; var Item: Record "BP Cost Close Item")
     var
         Task: Record "Job Task";
     begin

@@ -1,6 +1,7 @@
 namespace MaybeCloud.BePremiere.CostClose;
 
 using Microsoft.Projects.Project.Job;
+using Microsoft.Projects.Project.Ledger;
 
 tableextension 50400 "BP Cost Close Job Task" extends "Job Task"
 {
@@ -15,6 +16,15 @@ tableextension 50400 "BP Cost Close Job Task" extends "Job Task"
         {
             Caption = 'Cód. partida de liquidación';
             DataClassification = CustomerContent;
+        }
+        field(50402; "BP Cost Usage Count"; Integer)
+        {
+            Caption = 'Movimientos de coste al corte';
+            FieldClass = FlowField;
+            Editable = false;
+            CalcFormula = count("Job Ledger Entry" where("Job No." = field("Job No."),
+                "Job Task No." = field("Job Task No."), "Entry Type" = const(Usage),
+                "Posting Date" = field("Posting Date Filter")));
         }
     }
 }

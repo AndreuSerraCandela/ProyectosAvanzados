@@ -43,6 +43,71 @@ page 50404 "BP Cost Close Task Mapping"
     {
         area(Processing)
         {
+            action(PendingAtCutOff)
+            {
+                Caption = 'Pendientes con coste al corte';
+                Image = FilterLines;
+                Enabled = not ShowingPending;
+                ToolTip = 'Muestra solo tareas sin partida asignada que tienen movimientos de coste hasta la fecha de corte del expediente.';
+
+                trigger OnAction()
+                begin
+                    SetPendingView(true);
+                end;
+            }
+            action(AllTasks)
+            {
+                Caption = 'Ver todas las tareas';
+                Image = ClearFilter;
+                Enabled = ShowingPending;
+                ToolTip = 'Quita el filtro de pendientes y vuelve a mostrar todas las tareas del proyecto.';
+
+                trigger OnAction()
+                begin
+                    SetPendingView(false);
+                end;
+            }
+            action(MatchCatalogue)
+            {
+                Caption = 'Completar por coincidencia';
+                Image = Apply;
+                AccessByPermission = codeunit "BP Cost Close Mapping Suggest" = X;
+                ToolTip = 'Asigna las tareas que tengan el mismo código y descripción que una única partida del catálogo. No cambia las equivalencias existentes.';
+
+                trigger OnAction()
+                var
+                    Mapping: Codeunit "BP Cost Close Mapping Suggest";
+                begin
+                    Mapping.CompleteMappings(Project."No.", '');
+                    CurrPage.Update(false);
+                end;
+            }
+            action(CopyFromProject)
+            {
+                Caption = 'Reutilizar otro proyecto';
+                Image = Copy;
+                AccessByPermission = codeunit "BP Cost Close Mapping Suggest" = X;
+                ToolTip = 'Copia equivalencias de un proyecto revisado cuando coinciden el código y la descripción de la tarea. Completa las demás coincidencias con el catálogo, sin sobrescribir ninguna equivalencia.';
+
+                trigger OnAction()
+                var
+                    TemplateProject: Record Job;
+                    Mapping: Codeunit "BP Cost Close Mapping Suggest";
+                    ProjectList: Page "Job List";
+                begin
+                    TemplateProject.FilterGroup(2);
+                    TemplateProject.SetFilter("No.", '<>%1', Project."No.");
+                    TemplateProject.FilterGroup(0);
+                    ProjectList.SetTableView(TemplateProject);
+                    ProjectList.LookupMode(true);
+                    ProjectList.Editable(false);
+                    if ProjectList.RunModal() <> Action::LookupOK then
+                        exit;
+                    ProjectList.GetRecord(TemplateProject);
+                    Mapping.CompleteMappings(Project."No.", TemplateProject."No.");
+                    CurrPage.Update(false);
+                end;
+            }
             action(AssignItem)
             {
                 Caption = 'Asignar partida';
@@ -92,6 +157,24 @@ page 50404 "BP Cost Close Task Mapping"
                 end;
             }
         }
+        area(Promoted)
+        {
+            actionref(PendingAtCutOff_Promoted; PendingAtCutOff)
+            {
+            }
+            actionref(AllTasks_Promoted; AllTasks)
+            {
+            }
+            actionref(MatchCatalogue_Promoted; MatchCatalogue)
+            {
+            }
+            actionref(CopyFromProject_Promoted; CopyFromProject)
+            {
+            }
+            actionref(AssignItem_Promoted; AssignItem)
+            {
+            }
+        }
     }
 
     trigger OnOpenPage()
@@ -105,12 +188,29 @@ page 50404 "BP Cost Close Task Mapping"
         Project.GetBySystemId(ProjectId);
         Rec.FilterGroup(2);
         Rec.SetRange("Job No.", Project."No.");
+        Rec.SetRange("Posting Date Filter", 0D, CutOffDate);
         Rec.FilterGroup(0);
     end;
 
-    procedure SetProject(ProjectSystemId: Guid)
+    procedure SetCase(ProjectSystemId: Guid; CaseCutOffDate: Date)
     begin
         ProjectId := ProjectSystemId;
+        CutOffDate := CaseCutOffDate;
+    end;
+
+    local procedure SetPendingView(ShowPending: Boolean)
+    begin
+        ShowingPending := ShowPending;
+        Rec.FilterGroup(2);
+        if ShowPending then begin
+            Rec.SetRange("BP Cost Item Code", '');
+            Rec.SetFilter("BP Cost Usage Count", '>0');
+        end else begin
+            Rec.SetRange("BP Cost Item Code");
+            Rec.SetRange("BP Cost Usage Count");
+        end;
+        Rec.FilterGroup(0);
+        CurrPage.Update(false);
     end;
 
     local procedure UpdateMapping(ChapterCode: Code[20]; ItemCode: Code[20])
@@ -132,5 +232,7 @@ page 50404 "BP Cost Close Task Mapping"
     var
         Project: Record Job;
         ProjectId: Guid;
+        CutOffDate: Date;
+        ShowingPending: Boolean;
         OpenFromCaseErr: Label 'Abre las equivalencias de tareas desde un expediente de liquidación de coste.';
 }

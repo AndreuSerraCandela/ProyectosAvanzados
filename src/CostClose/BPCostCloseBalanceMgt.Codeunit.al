@@ -59,7 +59,7 @@ codeunit 50402 "BP Cost Close Balance Mgt."
         ProjectEntry.MarkedOnly(true);
     end;
 
-    local procedure ResolveVendorEntry(ProjectEntry: Record "Job Ledger Entry"; var VendorEntry: Record "Vendor Ledger Entry"): Integer
+    internal procedure ResolveVendorEntry(ProjectEntry: Record "Job Ledger Entry"; var VendorEntry: Record "Vendor Ledger Entry"): Integer
     var
         InvoiceEntry: Record "Vendor Ledger Entry";
         CreditMemoEntry: Record "Vendor Ledger Entry";

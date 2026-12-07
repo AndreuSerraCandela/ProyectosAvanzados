@@ -32,6 +32,9 @@ table 50402 "BP Cost Close Item"
         {
             Clustered = true;
         }
+        key(ByItemCode; "Item Code")
+        {
+        }
     }
 
     trigger OnInsert()

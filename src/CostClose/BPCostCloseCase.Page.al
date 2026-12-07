@@ -122,7 +122,8 @@ page 50401 "BP Cost Close Case"
                 var
                     Mapping: Page "BP Cost Close Task Mapping";
                 begin
-                    Mapping.SetProject(Rec."Project Id");
+                    CurrPage.SaveRecord();
+                    Mapping.SetCase(Rec."Project Id", Rec."Cut-off Date");
                     Mapping.Run();
                 end;
             }
