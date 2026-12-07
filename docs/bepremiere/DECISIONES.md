@@ -19,6 +19,8 @@ Largometraje de imagen real con una productora, EUR y sin divisa ni reparto inte
 
 **Resultados esperados:** coste de origen 124.000 € y computable 117.000 €, con 4.000 € pendientes más 3.000 € de exceso. En un corte entre los dos pagos de la primera factura, debe verse su saldo sin duplicar coste. Si se paga la segunda factura antes de un nuevo corte y no hay otros cambios, la base de realización sube a 104.000 €, el tope a 7.280 € y el nuevo computable a 121.280 €. La revisión anterior conserva 117.000 €.
 
+**Diferencia entre el supuesto y el sandbox:** el piloto tiene 100.000 € registrados, pero los 7.000 € de SS del movimiento **216** siguen pendientes. Los resultados de 117.000 € y 121.280 € suponen que esos 7.000 € están justificados. En F2 habrá que conciliar esa obligación ficticia y su evidencia o registrar el resultado alternativo; no marcarla como pagada por el mero registro del gasto.
+
 ## Pendiente de contraste funcional
 
 Validar con un auditor el formato final, la evidencia exigida para nómina y pagos parciales, y el tratamiento de compensaciones, históricos y casos sin enlace. No es requisito para preparar el piloto. Confirmar si existe un maestro externo de financiación antes de implementar el vínculo de licencias.
