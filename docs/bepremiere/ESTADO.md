@@ -1,5 +1,12 @@
 # BePremiere: estado y punto de reanudación
 
+## Prioridad actual — Derechos
+
+- **Primera entrega (`DER-01`):** obras, relación obra–proyecto, maestros y activación por empresa. Diseño, IDs y guion reproducible en [DERECHOS.md](DERECHOS.md). Rama `bepremiere/derechos`, con base `8c0455a`. No requiere modificar Liquidación ni BeConnect.
+- **Verificación:** compilación aislada de `8c0455a` más Derechos, con numeración local `1.0.3.84`: BC 27.5 y BC 29.1 ES, 0 errores y 35 avisos heredados por compilación. Se verificaron 125 traducciones nuevas y su inclusión en ambos paquetes. La rama conserva el manifiesto `1.0.3.83`; queda por fijar la versión de publicación. La copia de trabajo tiene cambios concurrentes de Liquidación que no se incluyeron ni se alteraron. No se publicó ni se ejecutaron los tests AL en BC.
+- **Siguiente paso:** probar `DER-01` en sandbox y continuar con `DER-02` (borradores de contratos, contrapartes, aportaciones y líneas). La consulta de disponibilidad y el bloqueo de firma pertenecen a `DER-03`.
+- **Liquidación:** piloto verificado en 1.0.3.83; los pendientes de validación para producción se conservan en su sección y no bloquean Derechos.
+
 ## F0 — Línea base y pruebas del sandbox
 
 - **Referencia de código:** `6c6e7eab836ebd20fa941528b8792f738b3d4579`, `Proyectos_Avanzados` 1.0.3.70, plataforma y aplicación 27.0, runtime 16.0.
@@ -79,6 +86,6 @@
 - **F1 — Expediente y conciliación:** piloto sintético de 124.000 € y proyecto `029` de 739.390,13 € verificados en sandbox, con desglose y navegación a sus movimientos.
 - **F2 — Evidencia de pago y primer límite:** verificados justificante sintético, exceso y coste computable con un límite del 7 % expresamente restringido al piloto. Saldo contable y justificante son comprobaciones separadas.
 - **F3 — Excel y revisiones:** dos dossiers descargados y conciliados al céntimo; ni el cambio de corte ni la creación de otra revisión alteraron la primera.
-- **Derechos:** sigue en alcance del proyecto general, en entregas independientes de este primer recorrido de Liquidación.
+- **Derechos:** fase activa; véase el punto de reanudación al principio de este documento.
 
 Para cerrar cada bloque, actualizar este archivo y la trazabilidad con el cambio: commit, entorno y versión si se probó en BC, resultados y siguiente paso. Usar «compilado», «probado en BC» y «validado funcionalmente» como estados distintos.

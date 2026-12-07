@@ -1160,6 +1160,631 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Status Task - EnumValue Completado - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4179013541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rights contract type</source>
+          <target state="translated">Tipo de contrato de derechos</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Contract Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4179013541 - NamedType 1458769805" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter a description for the contract type.</source>
+          <target state="translated">Indica la descripción del tipo de contrato.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Contract Type - NamedType DescriptionErr</note>
+        </trans-unit>
+        <trans-unit id="Table 4179013541 - NamedType 430254759" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The contract type code cannot be changed.</source>
+          <target state="translated">No se puede cambiar el código del tipo de contrato.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Contract Type - NamedType RenameErr</note>
+        </trans-unit>
+        <trans-unit id="Table 4179013541 - Field 3543129988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Blocked</source>
+          <target state="translated">Bloqueado</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Contract Type - Field Blocked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4179013541 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target state="translated">Código</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Contract Type - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4179013541 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Descripción</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Contract Type - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rights scope</source>
+          <target state="translated">Ámbito de derechos</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - NamedType 833010138" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Move or remove the children of %1 first.</source>
+          <target state="translated">Traslada o elimina primero los elementos subordinados de %1.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - NamedType ChildrenErr</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - NamedType 1813582007" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use the two-letter ISO 3166-1 code for a country.</source>
+          <target state="translated">Usa el código de dos letras ISO 3166-1 del país.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - NamedType CountryErr</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - NamedType 1049664963" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Country %1 cannot have children.</source>
+          <target state="translated">El país %1 no puede tener elementos subordinados.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - NamedType CountryParentErr</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - NamedType 1913014239" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The hierarchy would repeat code %1.</source>
+          <target state="translated">La jerarquía repetiría el código %1.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - NamedType CycleErr</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - NamedType 1458769805" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter a description for the scope.</source>
+          <target state="translated">Indica la descripción del ámbito.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - NamedType DescriptionErr</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - NamedType 581419275" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parent %1 does not exist in this catalog.</source>
+          <target state="translated">El código superior %1 no existe en este catálogo.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - NamedType ParentErr</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - NamedType 430254759" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The scope code cannot be changed.</source>
+          <target state="translated">No se puede cambiar el código del ámbito.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - NamedType RenameErr</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - Field 3543129988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Blocked</source>
+          <target state="translated">Bloqueado</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - Field Blocked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target state="translated">Código</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Descripción</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - Field 947324630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Country (ISO alpha-2)</source>
+          <target state="translated">País (ISO alfa-2)</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - Field Is Country - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - Field 2882592404 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Kind</source>
+          <target state="translated">Tipo de ámbito</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - Field Kind - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3941556813 - Field 723233035 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parent code</source>
+          <target state="translated">Código superior</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Scope - Field Parent Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2569578034 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rights setup</source>
+          <target state="translated">Configuración de Derechos</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2569578034 - Field 2891538263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enable Rights</source>
+          <target state="translated">Activar Derechos</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Setup - Field Enabled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2569578034 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary key</source>
+          <target state="translated">Clave primaria</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Setup - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Audiovisual work</source>
+          <target state="translated">Obra audiovisual</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - NamedType 833010138" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The work has seasons or episodes. Remove or move them first.</source>
+          <target state="translated">La obra tiene temporadas o episodios. Elimínalos o trasládalos primero.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - NamedType ChildrenErr</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - NamedType 2420403445" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Duration cannot be negative.</source>
+          <target state="translated">La duración no puede ser negativa.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - NamedType DurationErr</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - NamedType 187011199" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the format of the work.</source>
+          <target state="translated">Selecciona el formato de la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - NamedType KindErr</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - NamedType 2747150142" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove the project links before deleting the work.</source>
+          <target state="translated">Quita los vínculos a proyectos antes de eliminar la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - NamedType LinkedProjectsErr</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - NamedType 581419275" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A season must belong to a series and an episode to a season.</source>
+          <target state="translated">Una temporada debe pertenecer a una serie y un episodio a una temporada.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - NamedType ParentErr</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - NamedType 430254759" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The work number cannot be changed.</source>
+          <target state="translated">No se puede cambiar el número de la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - NamedType RenameErr</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - NamedType 3497088895" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter a title for the work.</source>
+          <target state="translated">Indica el título de la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - NamedType TitleErr</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 455861690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Animation</source>
+          <target state="translated">Animación</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field Animation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 61007498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rating</source>
+          <target state="translated">Calificación</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field Classification - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 3452349559 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Documentary</source>
+          <target state="translated">Documental</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field Documentary - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 2454085869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Duration (minutes)</source>
+          <target state="translated">Duración (minutos)</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field Duration Minutes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 2882592404 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Format</source>
+          <target state="translated">Formato</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field Kind - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 263680445 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nationality certificate date</source>
+          <target state="translated">Fecha del certificado de nacionalidad</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field Nationality Certificate Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <target state="translated">N.º</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 4155971994 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary original language</source>
+          <target state="translated">Idioma original principal</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field Original Language Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 1502998014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parent work</source>
+          <target state="translated">Obra superior</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field Parent Work No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 2582055191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Actual premiere date</source>
+          <target state="translated">Fecha efectiva de estreno</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field Premiere Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 440031260 - Field 329424276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Title</source>
+          <target state="translated">Título</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work - Field Title - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1236523127 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rights work project link</source>
+          <target state="translated">Vínculo entre obra y proyecto</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work Project - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1236523127 - NamedType 4115570904" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The project no longer exists.</source>
+          <target state="translated">El proyecto ya no existe.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work Project - NamedType MissingProjectErr</note>
+        </trans-unit>
+        <trans-unit id="Table 1236523127 - NamedType 430254759" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove the link and create a new one instead.</source>
+          <target state="translated">Quita el vínculo y crea uno nuevo.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work Project - NamedType RenameErr</note>
+        </trans-unit>
+        <trans-unit id="Table 1236523127 - Field 2195786349 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project description</source>
+          <target state="translated">Descripción del proyecto</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work Project - Field Project Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1236523127 - Field 2017693284 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project ID</source>
+          <target state="translated">ID de proyecto</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work Project - Field Project Id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1236523127 - Field 863923670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project no.</source>
+          <target state="translated">N.º de proyecto</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work Project - Field Project No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1236523127 - Field 797924218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work no.</source>
+          <target state="translated">N.º de obra</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work Project - Field Work No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1236523127 - Field 3051054923 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work title</source>
+          <target state="translated">Título de la obra</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BP Rights Work Project - Field Work Title - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2925346764 - NamedType 905152215" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No synthetic country code is available for this test.</source>
+          <target state="translated">No hay un código de país sintético disponible para esta prueba.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Rights Master Tests - NamedType NoFixtureErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3744014451 - NamedType 3791449231" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BePremiere Rights is disabled in this company or you do not have access to it.</source>
+          <target state="translated">Derechos de BePremiere está desactivado en esta empresa o no tienes acceso al módulo.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BP Rights Mgt. - NamedType DisabledErr</note>
+        </trans-unit>
+        <trans-unit id="Page 4156792924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rights contract types</source>
+          <target state="translated">Tipos de contrato de derechos</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Contract Types - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4156792924 - Control 3543129988 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the contract type should be excluded from use in new contracts.</source>
+          <target state="translated">Indica si se debe evitar usar el tipo en nuevos contratos.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Contract Types - Control Blocked - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4156792924 - Control 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unique contract type code.</source>
+          <target state="translated">Indica el código único del tipo de contrato.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Contract Types - Control Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4156792924 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the name of the contract type.</source>
+          <target state="translated">Indica el nombre del tipo de contrato.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Contract Types - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1132092676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rights scopes</source>
+          <target state="translated">Ámbitos de derechos</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Scopes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1132092676 - NamedType 1349634394" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the media or territory catalog from Rights setup.</source>
+          <target state="translated">Abre el catálogo de medios o territorios desde Configuración de Derechos.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Scopes - NamedType SelectCatalogErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1132092676 - Control 3543129988 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the entry should be excluded from use in new rights records.</source>
+          <target state="translated">Indica si se debe evitar usar la entrada en nuevos registros de derechos.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Scopes - Control Blocked - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1132092676 - Control 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unique code within this catalog.</source>
+          <target state="translated">Indica el código único dentro de este catálogo.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Scopes - Control Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1132092676 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the name of the medium or territory.</source>
+          <target state="translated">Indica el nombre del medio o territorio.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Scopes - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1132092676 - Control 947324630 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the code represents an ISO 3166-1 alpha-2 country.</source>
+          <target state="translated">Indica si el código identifica un país mediante ISO 3166-1 alfa-2.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Scopes - Control Is Country - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1132092676 - Control 723233035 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the parent in this catalog.</source>
+          <target state="translated">Indica el elemento superior en este catálogo.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Scopes - Control Parent Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2569578034 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BePremiere Rights setup</source>
+          <target state="translated">Configuración de Derechos de BePremiere</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2569578034 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">General</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Setup - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2569578034 - Control 2891538263 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether Rights is enabled in this company.</source>
+          <target state="translated">Indica si Derechos está disponible en esta empresa.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Setup - Control Enabled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2569578034 - Action 3950619723 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manage the available contract types.</source>
+          <target state="translated">Gestiona los tipos de contrato disponibles.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Setup - Action ContractTypes - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2569578034 - Action 3950619723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract types</source>
+          <target state="translated">Tipos de contrato</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Setup - Action ContractTypes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2569578034 - Action 3252935640 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manage media and their hierarchy.</source>
+          <target state="translated">Gestiona los medios y su jerarquía.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Setup - Action Media - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2569578034 - Action 3252935640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Media</source>
+          <target state="translated">Medios</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Setup - Action Media - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2569578034 - Action 1817973778 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manage geographic territories and country codes.</source>
+          <target state="translated">Gestiona los territorios geográficos y los códigos de país.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Setup - Action Territories - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2569578034 - Action 1817973778 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Territories</source>
+          <target state="translated">Territorios</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Setup - Action Territories - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Audiovisual work</source>
+          <target state="translated">Obra audiovisual</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 1826403361 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dates and rating</source>
+          <target state="translated">Fechas y calificación</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Dates - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 61007498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the rating stated in the applicable classification.</source>
+          <target state="translated">Indica la calificación otorgada a la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Classification - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 263680445 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date of the nationality certificate.</source>
+          <target state="translated">Indica la fecha del certificado de nacionalidad.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Nationality Certificate Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 2582055191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the actual premiere date. Leave blank if not yet known.</source>
+          <target state="translated">Indica la fecha efectiva de estreno. Déjala en blanco si todavía no se conoce.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Premiere Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">General</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 455861690 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the work is animated.</source>
+          <target state="translated">Indica si la obra es de animación.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Animation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 3452349559 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the work is a documentary.</source>
+          <target state="translated">Indica si la obra es un documental.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Documentary - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 2454085869 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the running time in minutes.</source>
+          <target state="translated">Indica la duración de la obra en minutos.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Duration Minutes - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 2882592404 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the format of the work.</source>
+          <target state="translated">Indica el formato de la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Kind - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the permanent reference of this work.</source>
+          <target state="translated">Indica la referencia permanente de la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 4155971994 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the primary original language; it does not determine licensed languages.</source>
+          <target state="translated">Indica el idioma original principal; no determina los idiomas licenciados.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Original Language Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 1502998014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the series for a season or the season for an episode.</source>
+          <target state="translated">Indica la serie de una temporada o la temporada de un episodio.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Parent Work No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Control 329424276 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the title of the work.</source>
+          <target state="translated">Indica el título de la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Control Title - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Action 2411200322 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the Business Central projects linked to this work.</source>
+          <target state="translated">Abre los proyectos de Business Central vinculados a la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Action Projects - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 440031260 - Action 2411200322 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Projects</source>
+          <target state="translated">Proyectos</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work - Action Projects - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Links between works and projects</source>
+          <target state="translated">Vínculos entre obras y proyectos</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - NamedType 2694866922" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The work is already linked to this project.</source>
+          <target state="translated">La obra ya está vinculada a este proyecto.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - NamedType AlreadyLinkedMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - NamedType 4115570904" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The project no longer exists.</source>
+          <target state="translated">El proyecto ya no existe.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - NamedType MissingProjectErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - NamedType 2808463212" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove the selected project link for work %1?</source>
+          <target state="translated">¿Quitar el vínculo de la obra %1 con el proyecto seleccionado?</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - NamedType RemoveQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - NamedType 3049132566" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open links from a project or a work card.</source>
+          <target state="translated">Abre los vínculos desde la ficha de un proyecto o de una obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - NamedType SelectContextErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Control 2195786349 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the description of the linked project.</source>
+          <target state="translated">Indica la descripción del proyecto vinculado.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Control Project Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Control 863923670 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the current project number. A blank number means the project no longer exists.</source>
+          <target state="translated">Indica el número actual del proyecto. Si está vacío, el proyecto ya no existe.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Control Project No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Control 797924218 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the linked work. Select it to open the work card.</source>
+          <target state="translated">Indica la obra vinculada. Selecciónala para abrir su ficha.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Control Work No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Control 3051054923 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the title of the linked work.</source>
+          <target state="translated">Indica el título de la obra vinculada.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Control Work Title - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Action 2648154215 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select a Business Central project to link to this work.</source>
+          <target state="translated">Selecciona un proyecto de Business Central para vincularlo a la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Action LinkProject - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Action 2648154215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Link project</source>
+          <target state="translated">Vincular proyecto</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Action LinkProject - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Action 3683922627 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select a work to link to this project.</source>
+          <target state="translated">Selecciona una obra para vincularla al proyecto.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Action LinkWork - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Action 3683922627 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Link work</source>
+          <target state="translated">Vincular obra</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Action LinkWork - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Action 4124542058 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unlink the selected work and project without deleting either record.</source>
+          <target state="translated">Desvincula la obra y el proyecto seleccionados sin eliminar ninguno.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Action RemoveLink - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1104075394 - Action 4124542058 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove link</source>
+          <target state="translated">Quitar vínculo</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Work Projects - Action RemoveLink - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2498670877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BePremiere audiovisual works</source>
+          <target state="translated">Obras audiovisuales de BePremiere</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Works - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2498670877 - Control 2882592404 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the format of the work.</source>
+          <target state="translated">Indica el formato de la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Works - Control Kind - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2498670877 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the permanent reference of this work.</source>
+          <target state="translated">Indica la referencia permanente de la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Works - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2498670877 - Control 1502998014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the parent work, if applicable.</source>
+          <target state="translated">Indica la obra superior, cuando corresponde.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Works - Control Parent Work No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2498670877 - Control 2582055191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the actual premiere date.</source>
+          <target state="translated">Indica la fecha efectiva de estreno.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Works - Control Premiere Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2498670877 - Control 329424276 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the title of the work.</source>
+          <target state="translated">Indica el título de la obra.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BP Rights Works - Control Title - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1863770389 - Action 233629998 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the works linked to this project.</source>
+          <target state="translated">Abre las obras vinculadas a este proyecto.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BP Rights Job - Action BPRightsLinkedWorks - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1863770389 - Action 233629998 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Linked audiovisual works</source>
+          <target state="translated">Obras audiovisuales vinculadas</target>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BP Rights Job - Action BPRightsLinkedWorks - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3078122788 - Action 1185771738 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enable Rights and manage its catalogs.</source>
+          <target state="translated">Activa Derechos y gestiona sus catálogos.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BP Rights Jobs Setup - Action BPRightsSetup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3078122788 - Action 1185771738 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BePremiere Rights setup</source>
+          <target state="translated">Configuración de Derechos de BePremiere</target>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BP Rights Jobs Setup - Action BPRightsSetup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2900412208 - Action 230840773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the audiovisual work catalog.</source>
+          <target state="translated">Abre el catálogo de obras audiovisuales.</target>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BP Rights Projects - Action BPRightsWorks - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2900412208 - Action 230840773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BePremiere audiovisual works</source>
+          <target state="translated">Obras audiovisuales de BePremiere</target>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BP Rights Projects - Action BPRightsWorks - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1989033693 - EnumValue 432767615 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Medium</source>
+          <target state="translated">Medio</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Rights Scope Kind - EnumValue Medium - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1989033693 - EnumValue 1234043356 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Territory</source>
+          <target state="translated">Territorio</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Rights Scope Kind - EnumValue Territory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3576152788 - EnumValue 3419892411 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Episode</source>
+          <target state="translated">Episodio</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Rights Work Kind - EnumValue Episode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3576152788 - EnumValue 1241377248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Feature film</source>
+          <target state="translated">Largometraje</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Rights Work Kind - EnumValue Feature - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3576152788 - EnumValue 2279821455 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season</source>
+          <target state="translated">Temporada</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Rights Work Kind - EnumValue Season - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3576152788 - EnumValue 2346995269 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Series</source>
+          <target state="translated">Serie</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Rights Work Kind - EnumValue Series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3576152788 - EnumValue 2405121198 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Short film</source>
+          <target state="translated">Cortometraje</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Rights Work Kind - EnumValue Short - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3576152788 - EnumValue 2545503307 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unspecified</source>
+          <target state="translated">Sin indicar</target>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BP Rights Work Kind - EnumValue Unspecified - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2921075170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BePremiere Rights administrator</source>
+          <target state="translated">Administrador de Derechos de BePremiere</target>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BP RIGHTS ADMIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3290694324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BePremiere Rights user</source>
+          <target state="translated">Usuario de Derechos de BePremiere</target>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BP RIGHTS USER - Property Caption</note>
+        </trans-unit>
       </group>
     </body>
   </file>
