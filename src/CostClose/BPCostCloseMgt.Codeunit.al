@@ -69,6 +69,7 @@ codeunit 50400 "BP Cost Close Mgt."
         Summary.DeleteAll();
         SortByTask(ProjectEntry);
         ProjectEntry.SetLoadFields("Job No.", "Job Task No.", "Total Cost (LCY)");
+        PreviousTaskNo := '';
         IsFirstTask := true;
         if ProjectEntry.FindSet() then
             repeat
@@ -91,6 +92,7 @@ codeunit 50400 "BP Cost Close Mgt."
     begin
         SortByTask(ProjectEntry);
         ProjectEntry.SetLoadFields("Job No.", "Job Task No.");
+        PreviousTaskNo := '';
         IsFirstTask := true;
         if ProjectEntry.FindSet() then
             repeat
