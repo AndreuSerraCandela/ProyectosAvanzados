@@ -10,11 +10,11 @@ pageextension 50400 "BP Cost Close Job" extends "Job Card"
         {
             action(BPCostCloseCase)
             {
-                Caption = 'Cost Close Case';
+                Caption = 'Expediente de liquidación de coste';
                 ApplicationArea = Jobs;
                 AccessByPermission = tabledata "BP Cost Close Case" = R;
                 Image = CostBudget;
-                ToolTip = 'Open or create the cost close case for this project.';
+                ToolTip = 'Abre o crea el expediente de liquidación de coste del proyecto.';
                 Visible = CostCloseEnabled;
 
                 trigger OnAction()

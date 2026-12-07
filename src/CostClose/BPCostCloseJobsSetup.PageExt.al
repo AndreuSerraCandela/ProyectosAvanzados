@@ -10,11 +10,11 @@ pageextension 50401 "BP Cost Close Jobs Setup" extends "Jobs Setup"
         {
             action(BPCostCloseSetup)
             {
-                Caption = 'BePremiere Cost Close Setup';
+                Caption = 'Configuración de liquidación de coste de BePremiere';
                 ApplicationArea = Jobs;
                 AccessByPermission = tabledata "BP Cost Close Setup" = M;
                 Image = Setup;
-                ToolTip = 'Configure whether BePremiere Cost Close is available in this company.';
+                ToolTip = 'Configura si la liquidación de coste de BePremiere está disponible en esta empresa.';
                 RunObject = page "BP Cost Close Setup";
             }
         }

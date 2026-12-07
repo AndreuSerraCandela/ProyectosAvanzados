@@ -1,11 +1,17 @@
 namespace MaybeCloud.BePremiere.CostClose;
 
+using Microsoft.Projects.Project.Job;
+
 permissionset 50401 "BP COST CLOSE ADMIN"
 {
     Assignable = true;
-    Caption = 'BePremiere Cost Close Administrator';
+    Caption = 'Administrador de liquidación de coste de BePremiere';
     IncludedPermissionSets = "BP COST CLOSE USER";
     Permissions =
         tabledata "BP Cost Close Setup" = IM,
-        page "BP Cost Close Setup" = X;
+        tabledata "BP Cost Close Item" = IM,
+        tabledata "Job Task" = m,
+        page "BP Cost Close Setup" = X,
+        page "BP Cost Close Items" = X,
+        page "BP Cost Close Task Mapping" = X;
 }

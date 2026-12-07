@@ -2,7 +2,7 @@ namespace MaybeCloud.BePremiere.CostClose;
 
 page 50400 "BP Cost Close Setup"
 {
-    Caption = 'BePremiere Cost Close Setup';
+    Caption = 'Configuración de liquidación de coste de BePremiere';
     PageType = Card;
     SourceTable = "BP Cost Close Setup";
     SourceTableView = where("Primary Key" = const(''));
@@ -21,7 +21,7 @@ page 50400 "BP Cost Close Setup"
 
                 field(Enabled; Rec.Enabled)
                 {
-                    ToolTip = 'Specifies whether cost close is available in this company.';
+                    ToolTip = 'Indica si la liquidación de coste está disponible en esta empresa.';
                 }
             }
         }

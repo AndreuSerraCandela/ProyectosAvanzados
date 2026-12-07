@@ -5,7 +5,7 @@ using Microsoft.Projects.Project.Ledger;
 
 page 50402 "BP Cost Close Entries"
 {
-    Caption = 'BePremiere Cost Close Source Entries';
+    Caption = 'Movimientos de origen de liquidación de coste de BePremiere';
     PageType = List;
     SourceTable = "Job Ledger Entry";
     ApplicationArea = Jobs;
@@ -20,31 +20,31 @@ page 50402 "BP Cost Close Entries"
             {
                 field("Job Task No."; Rec."Job Task No.")
                 {
-                    ToolTip = 'Specifies the project task to which the cost was posted.';
+                    ToolTip = 'Indica la tarea del proyecto a la que se imputó el coste.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the date on which the usage was posted.';
+                    ToolTip = 'Indica la fecha de registro del movimiento de uso.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the document number recorded on the source entry.';
+                    ToolTip = 'Indica el número de documento del movimiento de origen.';
                 }
                 field("Document Line No."; Rec."Document Line No.")
                 {
-                    ToolTip = 'Specifies the document line number recorded on the source entry, when available.';
+                    ToolTip = 'Indica el número de línea del documento, si consta en el movimiento de origen.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the description recorded on the source entry.';
+                    ToolTip = 'Indica la descripción del movimiento de origen.';
                 }
                 field("Total Cost (LCY)"; Rec."Total Cost (LCY)")
                 {
-                    ToolTip = 'Specifies the signed cost recorded in local currency.';
+                    ToolTip = 'Indica el coste registrado con su signo en moneda local.';
                 }
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the unique number of the project ledger entry.';
+                    ToolTip = 'Indica el número único del movimiento de proyecto.';
                 }
             }
         }
@@ -56,9 +56,9 @@ page 50402 "BP Cost Close Entries"
         {
             action(FindSourceDocument)
             {
-                Caption = 'Find Source Document';
+                Caption = 'Buscar documento de origen';
                 Image = Navigate;
-                ToolTip = 'Find the related entries and posted documents by document number and posting date.';
+                ToolTip = 'Busca los movimientos y documentos registrados por número de documento y fecha de registro.';
 
                 trigger OnAction()
                 var
@@ -83,9 +83,13 @@ page 50402 "BP Cost Close Entries"
         if not CostCloseCase.Get(CaseProjectId) then
             Error(OpenFromCaseErr);
 
+        if FilterBySummaryGroup then
+            CostCloseCase."Cut-off Date" := SummaryCutOffDate;
         Rec.FilterGroup(2);
         CostClose.SetSourceFilters(Rec, CostCloseCase);
         Rec.FilterGroup(0);
+        if FilterBySummaryGroup then
+            CostClose.MarkSummaryEntries(Rec, SummaryChapterCode, SummaryItemCode);
     end;
 
     procedure SetCase(ProjectId: Guid)
@@ -93,7 +97,20 @@ page 50402 "BP Cost Close Entries"
         CaseProjectId := ProjectId;
     end;
 
+    procedure SetSummaryGroup(ProjectId: Guid; CutOffDate: Date; ChapterCode: Code[20]; ItemCode: Code[20])
+    begin
+        SetCase(ProjectId);
+        FilterBySummaryGroup := true;
+        SummaryCutOffDate := CutOffDate;
+        SummaryChapterCode := ChapterCode;
+        SummaryItemCode := ItemCode;
+    end;
+
     var
         CaseProjectId: Guid;
-        OpenFromCaseErr: Label 'Open the source entries from a cost close case.';
+        FilterBySummaryGroup: Boolean;
+        SummaryCutOffDate: Date;
+        SummaryChapterCode: Code[20];
+        SummaryItemCode: Code[20];
+        OpenFromCaseErr: Label 'Abre los movimientos de origen desde un expediente de liquidación de coste.';
 }

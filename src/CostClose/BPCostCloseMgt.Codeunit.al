@@ -57,6 +57,90 @@ codeunit 50400 "BP Cost Close Mgt."
         ProjectEntry.SetRange("Posting Date", 0D, CostCloseCase."Cut-off Date");
     end;
 
+    procedure BuildSummary(var Summary: Record "BP Cost Close Summary"; CostCloseCase: Record "BP Cost Close Case")
+    var
+        ProjectEntry: Record "Job Ledger Entry";
+        Item: Record "BP Cost Close Item";
+        PreviousTaskNo: Code[20];
+        IsFirstTask: Boolean;
+    begin
+        SetSourceFilters(ProjectEntry, CostCloseCase);
+        Summary.Reset();
+        Summary.DeleteAll();
+        SortByTask(ProjectEntry);
+        ProjectEntry.SetLoadFields("Job No.", "Job Task No.", "Total Cost (LCY)");
+        IsFirstTask := true;
+        if ProjectEntry.FindSet() then
+            repeat
+                if IsFirstTask or (PreviousTaskNo <> ProjectEntry."Job Task No.") then begin
+                    ResolveItem(ProjectEntry, Item);
+                    PreviousTaskNo := ProjectEntry."Job Task No.";
+                    IsFirstTask := false;
+                end;
+                AddToSummary(Summary, Item, ProjectEntry."Total Cost (LCY)");
+            until ProjectEntry.Next() = 0;
+        if Summary.FindFirst() then;
+    end;
+
+    procedure MarkSummaryEntries(var ProjectEntry: Record "Job Ledger Entry"; ChapterCode: Code[20]; ItemCode: Code[20])
+    var
+        Item: Record "BP Cost Close Item";
+        PreviousTaskNo: Code[20];
+        IsFirstTask: Boolean;
+        IsMatch: Boolean;
+    begin
+        SortByTask(ProjectEntry);
+        ProjectEntry.SetLoadFields("Job No.", "Job Task No.");
+        IsFirstTask := true;
+        if ProjectEntry.FindSet() then
+            repeat
+                if IsFirstTask or (PreviousTaskNo <> ProjectEntry."Job Task No.") then begin
+                    ResolveItem(ProjectEntry, Item);
+                    IsMatch := (Item."Chapter Code" = ChapterCode) and (Item."Item Code" = ItemCode);
+                    PreviousTaskNo := ProjectEntry."Job Task No.";
+                    IsFirstTask := false;
+                end;
+                if IsMatch then
+                    ProjectEntry.Mark(true);
+            until ProjectEntry.Next() = 0;
+        ProjectEntry.SetLoadFields();
+        ProjectEntry.SetCurrentKey("Entry No.");
+        ProjectEntry.MarkedOnly(true);
+    end;
+
+    local procedure SortByTask(var ProjectEntry: Record "Job Ledger Entry")
+    begin
+        ProjectEntry.SetCurrentKey("Job No.", "Job Task No.");
+    end;
+
+    local procedure ResolveItem(ProjectEntry: Record "Job Ledger Entry"; var Item: Record "BP Cost Close Item")
+    var
+        Task: Record "Job Task";
+    begin
+        Task.SetLoadFields("BP Cost Chapter Code", "BP Cost Item Code");
+        if Task.Get(ProjectEntry."Job No.", ProjectEntry."Job Task No.") then
+            if (Task."BP Cost Chapter Code" <> '') and (Task."BP Cost Item Code" <> '') then
+                if Item.Get(Task."BP Cost Chapter Code", Task."BP Cost Item Code") then
+                    exit;
+        Clear(Item);
+        Item.Init();
+        Item.Description := UnmappedLbl;
+    end;
+
+    local procedure AddToSummary(var Summary: Record "BP Cost Close Summary"; Item: Record "BP Cost Close Item"; Cost: Decimal)
+    begin
+        if not Summary.Get(Item."Chapter Code", Item."Item Code") then begin
+            Summary.Init();
+            Summary."Chapter Code" := Item."Chapter Code";
+            Summary."Item Code" := Item."Item Code";
+            Summary.Description := Item.Description;
+            Summary.Insert();
+        end;
+        Summary."Posted Cost (LCY)" += Cost;
+        Summary."Entry Count" += 1;
+        Summary.Modify();
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateCase(ProjectNo: Code[20]; var CutOffDate: Date)
     begin
@@ -68,6 +152,7 @@ codeunit 50400 "BP Cost Close Mgt."
     end;
 
     var
-        DisabledErr: Label 'BePremiere Cost Close is not enabled for this company.';
-        ProjectNotFoundErr: Label 'The project linked to the cost close case no longer exists.';
+        DisabledErr: Label 'La liquidación de coste de BePremiere no está activada en esta empresa.';
+        ProjectNotFoundErr: Label 'Ya no existe el proyecto vinculado al expediente de liquidación de coste.';
+        UnmappedLbl: Label 'Sin equivalencia';
 }

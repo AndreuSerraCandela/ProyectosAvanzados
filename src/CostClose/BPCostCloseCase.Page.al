@@ -4,9 +4,10 @@ using Microsoft.Projects.Project.Ledger;
 
 page 50401 "BP Cost Close Case"
 {
-    Caption = 'BePremiere Cost Close Case';
+    Caption = 'Expediente de liquidación de coste de BePremiere';
     PageType = Card;
     SourceTable = "BP Cost Close Case";
+    DataCaptionExpression = Rec."Project No.";
     ApplicationArea = Jobs;
     UsageCategory = None;
     InsertAllowed = false;
@@ -22,15 +23,15 @@ page 50401 "BP Cost Close Case"
 
                 field("Project No."; Rec."Project No.")
                 {
-                    ToolTip = 'Specifies the project linked to the cost close case.';
+                    ToolTip = 'Indica el proyecto vinculado al expediente de liquidación de coste.';
                 }
                 field("Project Description"; Rec."Project Description")
                 {
-                    ToolTip = 'Specifies the description of the linked project.';
+                    ToolTip = 'Indica la descripción del proyecto vinculado.';
                 }
                 field("Cut-off Date"; Rec."Cut-off Date")
                 {
-                    ToolTip = 'Specifies the last posting date included in the live cost reconciliation.';
+                    ToolTip = 'Indica la última fecha de registro incluida en la conciliación de coste. El importe se calcula sobre los movimientos actuales.';
 
                     trigger OnValidate()
                     begin
@@ -40,12 +41,12 @@ page 50401 "BP Cost Close Case"
             }
             group(Reconciliation)
             {
-                Caption = 'Source Reconciliation';
+                Caption = 'Conciliación con el origen';
 
                 field(PostedCost; PostedCost)
                 {
-                    Caption = 'Posted Cost (LCY)';
-                    ToolTip = 'Specifies the signed local-currency cost of the project usage entries up to the cut-off date. This is not approved or paid cost.';
+                    Caption = 'Coste registrado (DL)';
+                    ToolTip = 'Indica la suma con signo, en moneda local, de los movimientos de uso del proyecto hasta la fecha de corte. No indica el coste acreditado ni el pagado.';
                     AutoFormatType = 1;
                     Editable = false;
                     DrillDown = true;
@@ -57,8 +58,8 @@ page 50401 "BP Cost Close Case"
                 }
                 field(SourceEntryCount; SourceEntryCount)
                 {
-                    Caption = 'Source Entry Count';
-                    ToolTip = 'Specifies the number of project usage entries included in the reconciliation.';
+                    Caption = 'N.º de movimientos de origen';
+                    ToolTip = 'Indica cuántos movimientos de uso del proyecto se incluyen en la conciliación.';
                     Editable = false;
                 }
             }
@@ -71,14 +72,61 @@ page 50401 "BP Cost Close Case"
         {
             action(SourceEntries)
             {
-                Caption = 'Source Entries';
+                Caption = 'Movimientos de origen';
                 Image = LedgerEntries;
-                ToolTip = 'Open the project usage entries included in the reconciliation.';
+                ToolTip = 'Abre los movimientos de uso del proyecto incluidos en la conciliación.';
 
                 trigger OnAction()
                 begin
                     ShowSourceEntries();
                 end;
+            }
+            action(CostSummary)
+            {
+                Caption = 'Coste por capítulo y partida';
+                Image = AnalysisView;
+                ToolTip = 'Abre el resumen de costes y los importes sin equivalencia.';
+
+                trigger OnAction()
+                var
+                    Summary: Page "BP Cost Close Summary";
+                begin
+                    CurrPage.SaveRecord();
+                    Summary.SetCase(Rec."Project Id");
+                    Summary.Run();
+                end;
+            }
+            action(TaskMapping)
+            {
+                Caption = 'Equivalencias de tareas';
+                Image = MapAccounts;
+                AccessByPermission = page "BP Cost Close Task Mapping" = X;
+                ToolTip = 'Asigna las tareas de registro del proyecto a las partidas de liquidación.';
+
+                trigger OnAction()
+                var
+                    Mapping: Page "BP Cost Close Task Mapping";
+                begin
+                    Mapping.SetProject(Rec."Project Id");
+                    Mapping.Run();
+                end;
+            }
+            action(CostItems)
+            {
+                Caption = 'Catálogo de partidas';
+                Image = List;
+                AccessByPermission = tabledata "BP Cost Close Item" = I;
+                ToolTip = 'Mantiene las combinaciones de capítulos y partidas de liquidación en esta empresa.';
+                RunObject = page "BP Cost Close Items";
+            }
+        }
+        area(Promoted)
+        {
+            actionref(CostSummary_Promoted; CostSummary)
+            {
+            }
+            actionref(SourceEntries_Promoted; SourceEntries)
+            {
             }
         }
     }
