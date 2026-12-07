@@ -1608,6 +1608,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Cancel Entries - Method CrearLinDiario - NamedType Text10001</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1528286649 - Method 4007311457 - NamedType 3914290859" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No se puede registrar la nómina: el empleado %1 (documento %2, línea %3, tipo %4) no existe.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Eventos-proyectos - Method AsignarCuentaGLDesdeGrupoEmpleadoNomina - NamedType ErrEmpleadoNoExiste</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1528286649 - Method 4007311457 - NamedType 2388316406" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No se puede registrar la nómina del empleado %1 (documento %2): no tiene Grupo contable empleado. Configúrelo en la ficha del empleado.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Eventos-proyectos - Method AsignarCuentaGLDesdeGrupoEmpleadoNomina - NamedType ErrSinGrupoContable</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1528286649 - Method 4007311457 - NamedType 1164581975" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No se puede registrar la nómina del empleado %1 (documento %2): el Grupo contable empleado %3 no existe.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Eventos-proyectos - Method AsignarCuentaGLDesdeGrupoEmpleadoNomina - NamedType ErrGrupoNoExiste</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1528286649 - Method 4007311457 - NamedType 3027854739" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No se puede registrar la nómina del empleado %1 (documento %2, tipo %3): el Grupo contable empleado %4 no tiene informada la %5. Rellénela en Grupos contables empleado.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Eventos-proyectos - Method AsignarCuentaGLDesdeGrupoEmpleadoNomina - NamedType ErrCuentaVacia</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1528286649 - Method 2266206396 - NamedType 953671837" size-unit="char" translate="yes" xml:space="preserve">
           <source>application/json</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1702,6 +1722,11 @@
           <source>Fila %1: TIPO CUENTA (I) no reconocido: %2.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit ProcesosProyectos - Method AplicarTipoLineaPlantillaCompra - NamedType ErrTipoCuenta</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3200460114 - Method 4274388534 - NamedType 3640685321" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fila %1: La línea tiene retención IRPF, pero ni la factura %2 ni el proveedor %3 tienen Grupo retención IRPF. Configure el grupo en la ficha del proveedor.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit ProcesosProyectos - Method AsegurarGrupoRetencionCabeceraCompra - NamedType ErrGrupoIRPF</note>
         </trans-unit>
         <trans-unit id="Codeunit 3200460114 - Method 3506465423 - NamedType 1789922929" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fila %1: No se encontró proveedor (código %2 / CIF %3 / nombre %4).</source>

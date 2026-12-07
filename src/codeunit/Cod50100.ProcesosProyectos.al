@@ -3343,7 +3343,7 @@ codeunit 50301 "ProcesosProyectos"
         Instream: InStream;
         Hoja: Text[50];
         Ok: Boolean;
-        EmpresaNombre: Text[30];
+        EmpresaNombre: Text;
         i: Integer;
         Total: Integer;
         CodigoEmpleado: Text[100];
@@ -3593,7 +3593,7 @@ codeunit 50301 "ProcesosProyectos"
     local procedure CrearEmpleadoSiNoExiste(var
                                                 Employee: Record Employee;
                                                 CodigoEmpleado: Code[20];
-                                                EmpresaNombre: Text[30];
+                                                EmpresaNombre: Text;
 
 var
 ExcelBuff: Record "Excel Buffer" temporary;
@@ -3603,7 +3603,8 @@ Fila: Integer)
         CIFEmpleado: Text[20];
     begin
         // Cambiar a la empresa correcta
-        Employee.ChangeCompany(EmpresaNombre);
+        if not AplicarEmpresaNominasEmployee(Employee, EmpresaNombre) then
+            Error('La empresa "%1" no existe.', EmpresaNombre);
 
         // Verificar que no exista (por si acaso)
         if Employee.Get(CodigoEmpleado) then
@@ -3841,7 +3842,7 @@ Fila: Integer)
         var GenJnlLine: Record "Gen. Journal Line";
         Employee: Record Employee;
         NominaDetalle: Record "Nominas Detalle";
-        EmpresaNombre: Text[30];
+        EmpresaNombre: Text;
         Fecha: Date;
         DocNo: Code[20];
         var LINEA: Integer;
@@ -4358,7 +4359,7 @@ Fila: Integer)
             until NominaDetalle.Next() = 0;
     end;
 
-    local procedure CrearMovimientoProyectoNominaDetalle(var NominaDetalle: Record "Nominas Detalle"; DocNo: Code[20]; Fecha: Date; EmpresaNombre: Text[30])
+    local procedure CrearMovimientoProyectoNominaDetalle(var NominaDetalle: Record "Nominas Detalle"; DocNo: Code[20]; Fecha: Date; EmpresaNombre: Text)
     var
         Employee: Record Employee;
         JobTask: Record "Job Task";
@@ -4413,7 +4414,7 @@ Fila: Integer)
         Employee: Record Employee;
         DocNo: Code[20];
         Fecha: Date;
-        EmpresaNombre: Text[30];
+        EmpresaNombre: Text;
         JobTaskNo: Code[20];
         Importe: Decimal;
         ConceptoCuenta: Text[30];
@@ -4603,7 +4604,7 @@ Fila: Integer)
     /// <summary>
     /// Indica si Ant.diet contrapartida va a Anticipos o se suma a Personal en el diario de nóminas.
     /// </summary>
-    local procedure GetAntDietContrapartidaNominas(Empresa: Code[41]; Empleado: Code[20]): Enum "Ant.diet Contrapartida Nóminas"
+    local procedure GetAntDietContrapartidaNominas(Empresa: Text; Empleado: Code[20]): Enum "Ant.diet Contrapartida Nóminas"
     var
         rConf: Record "Nominas Configuración";
     begin
@@ -4618,7 +4619,7 @@ Fila: Integer)
     /// Obtiene la cuenta contable de un concepto de nómina
     /// Accede directamente a la tabla "Nominas Configuración" (50215) usando la empresa seleccionada
     /// </summary>
-    local procedure GetCuentaConceptoNominas(Empresa: Code[41]; Empleado: Code[20]; Concepto: Text): Code[20]
+    local procedure GetCuentaConceptoNominas(Empresa: Text; Empleado: Code[20]; Concepto: Text): Code[20]
     var
         rConf: Record "Nominas Configuración";
         Cuenta: Code[20];
@@ -4750,7 +4751,8 @@ Fila: Integer)
         end;
 
         // Si no hay configuración por empresa, buscar configuración general (empresa y empleado vacíos)
-        rConf.ChangeCompany(Empresa);
+        if not AplicarEmpresaNominas(rConf, Empresa) then
+            Error('La empresa "%1" no existe.', Empresa);
         if rConf.Get(Empleado) then begin
             case Concepto of
                 'Devengado':
@@ -4856,6 +4858,47 @@ Fila: Integer)
         end;
 
         exit(Cuenta);
+    end;
+
+    local procedure AplicarEmpresaNominas(var rConf: Record "Nominas Configuración"; Empresa: Text): Boolean
+    var
+        Nombre: Text;
+    begin
+        Nombre := ResolverNombreEmpresa(Empresa);
+        if Nombre = '' then
+            exit(false);
+        if UpperCase(Nombre) = UpperCase(CompanyName()) then
+            exit(true);
+        exit(rConf.ChangeCompany(Nombre));
+    end;
+
+    local procedure AplicarEmpresaNominasEmployee(var Employee: Record Employee; Empresa: Text): Boolean
+    var
+        Nombre: Text;
+    begin
+        Nombre := ResolverNombreEmpresa(Empresa);
+        if Nombre = '' then
+            exit(false);
+        if UpperCase(Nombre) = UpperCase(CompanyName()) then
+            exit(true);
+        exit(Employee.ChangeCompany(Nombre));
+    end;
+
+    local procedure ResolverNombreEmpresa(Empresa: Text): Text
+    var
+        Company: Record Company;
+    begin
+        if Empresa = '' then
+            exit(CompanyName());
+        if UpperCase(Empresa) = UpperCase(CompanyName()) then
+            exit(CompanyName());
+        if Company.Get(CopyStr(Empresa, 1, MaxStrLen(Company.Name))) then
+            exit(Company.Name);
+        Company.Reset();
+        Company.SetRange("Display Name", Empresa);
+        if Company.FindFirst() then
+            exit(Company.Name);
+        exit('');
     end;
 
     /// <summary>
@@ -5043,7 +5086,7 @@ Fila: Integer)
         DimValue.Insert(true);
     end;
 
-    local procedure AcountType(EmpresaNombre: Text[30]; Empleado: Code[20]; Concepto: Text): Enum Microsoft.Finance.GeneralLedger.Journal."Gen. Journal Account Type"
+    local procedure AcountType(EmpresaNombre: Text; Empleado: Code[20]; Concepto: Text): Enum Microsoft.Finance.GeneralLedger.Journal."Gen. Journal Account Type"
     var
         rConf: Record "Nominas Configuración";
     begin
@@ -5054,7 +5097,7 @@ Fila: Integer)
                         exit(rConf."Account Type");
                     if rConf.Get('') then
                         exit(rConf."Account Type");
-                    if rConf.ChangeCompany(EmpresaNombre) then begin
+                    if AplicarEmpresaNominas(rConf, EmpresaNombre) then begin
                         if rConf.Get(Empleado) then
                             exit(rConf."Account Type");
                         if rConf.Get('') then
@@ -5070,7 +5113,7 @@ Fila: Integer)
                         exit(rConf."Account Type Irpf");
                     if rConf.Get('') then
                         exit(rConf."Account Type Irpf");
-                    if rConf.ChangeCompany(EmpresaNombre) then begin
+                    if AplicarEmpresaNominas(rConf, EmpresaNombre) then begin
                         if rConf.Get(Empleado) then
                             exit(rConf."Account Type Irpf");
                         if rConf.Get('') then
@@ -5085,7 +5128,7 @@ Fila: Integer)
                         exit(rConf."Account Type Seg Social");
                     if rConf.Get('') then
                         exit(rConf."Account Type Seg Social");
-                    if rConf.ChangeCompany(EmpresaNombre) then begin
+                    if AplicarEmpresaNominas(rConf, EmpresaNombre) then begin
                         if rConf.Get(Empleado) then
                             exit(rConf."Account Type Seg Social");
                         if rConf.Get('') then
@@ -5645,6 +5688,8 @@ Fila: Integer)
                             PurchaseHeader.Modify(true);
                         end;
 
+                        AsegurarGrupoRetencionCabeceraCompra(PurchaseHeader, Vendor, TipoIRPF, ImporteIRPF, RowNo);
+
                         PurchaseLine.Reset();
                         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
                         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
@@ -5672,7 +5717,7 @@ Fila: Integer)
                         if TareaNo <> '' then
                             PurchaseLine.Validate("Job Task No.", TareaNo);
 
-                        AplicarRetencionPlantillaCompra(PurchaseHeader, PurchaseLine, TipoIRPF, ImporteIRPF, BaseImponible, RowNo);
+                        AplicarRetencionPlantillaCompra(PurchaseLine, TipoIRPF, ImporteIRPF, BaseImponible, RowNo);
 
                         if TieneDimensionesPlantillaCompra(Dimensiones) then
                             PurchaseLine.Validate("Dimension Set ID", GetDimSetIDFromDimensionesArray(Dimensiones));
@@ -5734,7 +5779,38 @@ Fila: Integer)
         PurchaseLine.Validate("VAT Prod. Posting Group", VatPostingSetup."VAT Prod. Posting Group");
     end;
 
-    local procedure AplicarRetencionPlantillaCompra(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; TipoIRPF: Text; ImporteIRPF: Decimal; BaseImponible: Decimal; RowNo: Integer)
+    local procedure AsegurarGrupoRetencionCabeceraCompra(var PurchaseHeader: Record "Purchase Header"; Vendor: Record Vendor; TipoIRPF: Text; ImporteIRPF: Decimal; RowNo: Integer)
+    var
+        RetentionGroup: Record "Payments Retention Group";
+        ErrGrupoIRPF: Label 'Fila %1: La línea tiene retención IRPF, pero ni la factura %2 ni el proveedor %3 tienen Grupo retención IRPF. Configure el grupo en la ficha del proveedor.';
+    begin
+        if (TipoIRPF = '') and (ImporteIRPF = 0) then
+            exit;
+        if PurchaseHeader."Retention Group Code (IRPF)" <> '' then
+            exit;
+
+        if Vendor."Retention Group Code (IRPF)" <> '' then
+            PurchaseHeader.Validate("Retention Group Code (IRPF)", Vendor."Retention Group Code (IRPF)")
+        else
+            if BuscarGrupoRetencionPlantillaCompra(TipoIRPF, RetentionGroup) then
+                PurchaseHeader.Validate("Retention Group Code (IRPF)", RetentionGroup.Code)
+            else
+                Error(ErrGrupoIRPF, RowNo, PurchaseHeader."No.", Vendor."No.");
+        PurchaseHeader.Modify(true);
+    end;
+
+    local procedure BuscarGrupoRetencionPlantillaCompra(TipoIRPF: Text; var RetentionGroup: Record "Payments Retention Group"): Boolean
+    begin
+        if TipoIRPF = '' then
+            exit(false);
+        if RetentionGroup.Get(CopyStr(TipoIRPF, 1, MaxStrLen(RetentionGroup.Code))) then
+            exit(true);
+        RetentionGroup.Reset();
+        RetentionGroup.SetFilter(Description, '@*' + CopyStr(TipoIRPF, 1, 50) + '*');
+        exit(RetentionGroup.FindFirst());
+    end;
+
+    local procedure AplicarRetencionPlantillaCompra(var PurchaseLine: Record "Purchase Line"; TipoIRPF: Text; ImporteIRPF: Decimal; BaseImponible: Decimal; RowNo: Integer)
     var
         RetentionGroup: Record "Payments Retention Group";
         PctRetencion: Decimal;
@@ -5744,22 +5820,7 @@ Fila: Integer)
         if (TipoIRPF = '') and (ImporteIRPF = 0) then
             exit;
 
-        GrupoEncontrado := false;
-        if TipoIRPF <> '' then begin
-            if RetentionGroup.Get(CopyStr(TipoIRPF, 1, MaxStrLen(RetentionGroup.Code))) then
-                GrupoEncontrado := true
-            else begin
-                RetentionGroup.Reset();
-                RetentionGroup.SetFilter(Description, '@*' + CopyStr(TipoIRPF, 1, 50) + '*');
-                if RetentionGroup.FindFirst() then
-                    GrupoEncontrado := true;
-            end;
-            if GrupoEncontrado then
-                if PurchaseHeader."Retention Group Code (IRPF)" = '' then begin
-                    PurchaseHeader.Validate("Retention Group Code (IRPF)", RetentionGroup.Code);
-                    PurchaseHeader.Modify(true);
-                end;
-        end;
+        GrupoEncontrado := BuscarGrupoRetencionPlantillaCompra(TipoIRPF, RetentionGroup);
 
         PctRetencion := 0;
         if (ImporteIRPF <> 0) and (BaseImponible <> 0) then

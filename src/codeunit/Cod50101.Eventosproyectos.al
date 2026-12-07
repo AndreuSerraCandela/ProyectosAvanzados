@@ -75,39 +75,67 @@ codeunit 50302 "Eventos-proyectos"
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Line", OnBeforeInitGLEntry, '', false, false)]
     local procedure OnBeforeInitGLEntry(var GenJournalLine: Record "Gen. Journal Line"; var GLAccNo: Code[20]; SystemCreatedEntry: Boolean; Amount: Decimal; AmountAddCurr: Decimal; FADimAlreadyChecked: Boolean; var IsHandled: Boolean; var GLEntry: Record "G/L Entry"; UseAmountAddCurr: Boolean; NextEntryNo: Integer; NextTransactionNo: Integer)
-    var
-        Employee: Record Employee;
-        EmployeePostingGroup: Record "Employee Posting Group";
-
     begin
-        If GenJournalLine."Tipo Mov. Empleado" = GenJournalLine."Tipo Mov. Empleado"::IRPF then begin
-            If Employee.Get(GenJournalLine."Account No.") Then
-                If EmployeePostingGroup.Get(Employee."Employee Posting Group") Then
-                    GLAccNo := EmployeePostingGroup."Cuenta IRPF";
-        end;
-        If GenJournalLine."Tipo Mov. Empleado" = GenJournalLine."Tipo Mov. Empleado"::"Seg. Social" then begin
-            If Employee.Get(GenJournalLine."Account No.") Then
-                If EmployeePostingGroup.Get(Employee."Employee Posting Group") Then
-                    GLAccNo := EmployeePostingGroup."Cuenta Seg Social";
-        end;
+        AsignarCuentaGLDesdeGrupoEmpleadoNomina(GenJournalLine, GLAccNo);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Line", OnBeforeCreateGLEntriesForTotalAmountsV19, '', false, false)]
     local procedure OnBeforeCreateGLEntriesForTotalAmountsV19(var TempDimPostingBuffer: Record "Dimension Posting Buffer" temporary; GenJournalLine: Record "Gen. Journal Line"; var GLAccNo: Code[20]; var IsHandled: Boolean; AdjAmountBuf: array[4] of Decimal; SavedEntryNo: Integer)
+    begin
+        AsignarCuentaGLDesdeGrupoEmpleadoNomina(GenJournalLine, GLAccNo);
+    end;
+
+    /// <summary>
+    /// Sustituye la cuenta G/L de IRPF / Seg. Social por la del grupo contable del empleado.
+    /// Si falta configuración, lanza un error claro antes de crear el movimiento contable vacío.
+    /// </summary>
+    local procedure AsignarCuentaGLDesdeGrupoEmpleadoNomina(GenJournalLine: Record "Gen. Journal Line"; var GLAccNo: Code[20])
     var
         Employee: Record Employee;
         EmployeePostingGroup: Record "Employee Posting Group";
+        CampoCuenta: Text;
+        CuentaGrupo: Code[20];
+        ErrEmpleadoNoExiste: Label 'No se puede registrar la nómina: el empleado %1 (documento %2, línea %3, tipo %4) no existe.';
+        ErrSinGrupoContable: Label 'No se puede registrar la nómina del empleado %1 (documento %2): no tiene Grupo contable empleado. Configúrelo en la ficha del empleado.';
+        ErrGrupoNoExiste: Label 'No se puede registrar la nómina del empleado %1 (documento %2): el Grupo contable empleado %3 no existe.';
+        ErrCuentaVacia: Label 'No se puede registrar la nómina del empleado %1 (documento %2, tipo %3): el Grupo contable empleado %4 no tiene informada la %5. Rellénela en Grupos contables empleado.';
     begin
-        If GenJournalLine."Tipo Mov. Empleado" = GenJournalLine."Tipo Mov. Empleado"::IRPF then begin
-            If Employee.Get(GenJournalLine."Account No.") Then
-                If EmployeePostingGroup.Get(Employee."Employee Posting Group") Then
-                    GLAccNo := EmployeePostingGroup."Cuenta IRPF";
+        if not (GenJournalLine."Tipo Mov. Empleado" in [
+            GenJournalLine."Tipo Mov. Empleado"::IRPF,
+            GenJournalLine."Tipo Mov. Empleado"::"Seg. Social"])
+        then
+            exit;
+
+        if GenJournalLine."Account Type" <> GenJournalLine."Account Type"::Employee then
+            exit;
+
+        if not Employee.Get(GenJournalLine."Account No.") then
+            Error(ErrEmpleadoNoExiste, GenJournalLine."Account No.", GenJournalLine."Document No.", GenJournalLine."Line No.", Format(GenJournalLine."Tipo Mov. Empleado"));
+
+        if Employee."Employee Posting Group" = '' then
+            Error(ErrSinGrupoContable, Employee."No.", GenJournalLine."Document No.");
+
+        if not EmployeePostingGroup.Get(Employee."Employee Posting Group") then
+            Error(ErrGrupoNoExiste, Employee."No.", GenJournalLine."Document No.", Employee."Employee Posting Group");
+
+        if GenJournalLine."Tipo Mov. Empleado" = GenJournalLine."Tipo Mov. Empleado"::IRPF then begin
+            CampoCuenta := 'Cuenta IRPF';
+            CuentaGrupo := EmployeePostingGroup."Cuenta IRPF";
+        end else begin
+            CampoCuenta := 'Cuenta Seg. Social';
+            CuentaGrupo := EmployeePostingGroup."Cuenta Seg Social";
         end;
-        If GenJournalLine."Tipo Mov. Empleado" = GenJournalLine."Tipo Mov. Empleado"::"Seg. Social" then begin
-            If Employee.Get(GenJournalLine."Account No.") Then
-                If EmployeePostingGroup.Get(Employee."Employee Posting Group") Then
-                    GLAccNo := EmployeePostingGroup."Cuenta Seg Social";
-        end;
+
+        if CuentaGrupo = '' then
+            Error(
+                ErrCuentaVacia,
+                Employee."No.",
+                GenJournalLine."Document No.",
+                Format(GenJournalLine."Tipo Mov. Empleado"),
+                EmployeePostingGroup.Code,
+                CampoCuenta);
+
+        GLAccNo := CuentaGrupo;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Batch", OnBeforeUpdateAndDeleteLines, '', false, false)]
@@ -139,6 +167,38 @@ codeunit 50302 "Eventos-proyectos"
     begin
         if GenJournalLine."Source Code" = 'NOMINAS' then
             IsHandled := true;
+    end;
+
+    /// <summary>
+    /// Permite informar Nº proyecto en líneas de nómina con tipo Empleado (BC exige G/L Account por defecto).
+    /// </summary>
+    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", OnBeforeCheckAccountTypeOnJobValidation, '', false, false)]
+    local procedure OnBeforeCheckAccountTypeOnJobValidationNomina(var IsHandled: Boolean; var GenJournalLine: Record "Gen. Journal Line")
+    begin
+        if EsLineaNominaConProyectoPermitido(GenJournalLine) then
+            IsHandled := true;
+    end;
+
+    /// <summary>
+    /// Al registrar, BC exige Job No. vacío si el tipo es Empleado/Cliente/Proveedor.
+    /// En nóminas se permite el proyecto en la línea (la imputación real va por CrearMovimientosProyectoDesdeNomina).
+    /// </summary>
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Check Line", OnBeforeCheckJobNoIsEmpty, '', false, false)]
+    local procedure OnBeforeCheckJobNoIsEmptyNomina(GenJnlLine: Record "Gen. Journal Line"; var IsHandled: Boolean)
+    begin
+        if EsLineaNominaConProyectoPermitido(GenJnlLine) then
+            IsHandled := true;
+    end;
+
+    local procedure EsLineaNominaConProyectoPermitido(GenJournalLine: Record "Gen. Journal Line"): Boolean
+    begin
+        if GenJournalLine."Source Code" = 'NOMINAS' then
+            exit(true);
+        if GenJournalLine."Journal Batch Name" = 'NOMINAS' then
+            exit(true);
+        if GenJournalLine."Tipo Mov. Empleado" <> GenJournalLine."Tipo Mov. Empleado"::" " then
+            exit(true);
+        exit(false);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Create-Invoice", 'OnBeforeTestSalesHeader', '', false, false)]

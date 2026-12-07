@@ -2,7 +2,11 @@
 
 **Documento de definición funcional**
 
-*Borrador para validación por el equipo*
+*Definición funcional — plantilla Excel export nóminas (actualizado octubre 2025)*
+
+**Fichero de referencia en el repositorio:** `src/Docs/Ejemplo asiento nóminas excel 27.10.2025.xlsx`
+
+**Importación en BC:** página **Lista Nóminas** → acción **Importar desde Excel** (fecha + **una hoja** del libro).
 
 ---
 
@@ -20,10 +24,11 @@ Toda nómina entra por **importación de un Excel**. El sistema toma los importe
 
 **Requisitos del fichero Excel:**
 
-1. Traiga **una hoja por departamento/centro** (en cada importación se elige **una sola hoja**).
-2. Traiga el **CIF de la empresa** correcto (si no coincide, no se importa).
-3. Incluya las **columnas requeridas** de la plantilla (empleado, devengado, SS, IRPF, etc.).
-4. Incluya al final de la hoja (o en hoja anexa) un **ejemplo de cuadre del asiento** por empleado y por totales — ver sección 3 de este documento.
+1. Traiga **una hoja por departamento/centro** (en cada importación se elige **una sola hoja**; si hay varios centros, repetir la importación por hoja).
+2. Traiga el **CIF/NIF de la empresa** en las filas superiores (habitual: fila 4, columna A, texto `NIF: …`). BC lo busca en las **filas 4–6, columna A**; si no coincide con la empresa actual, **no importa**.
+3. Incluya las **columnas requeridas** del export de nóminas (ver **§ 2.0**): como mínimo **TOT. BRUTO**, **0999-TRI.IRPF**, **TOTAL.LIQ.**, **SS TRAB.**, **SS EMPRESA**.
+4. Respete las **reglas de encabezados** (bases IRPF con la palabra **BASE**, cuota IRPF en **0999-TRI.IRPF**, kms con encabezado que empiece por **KMS**).
+5. *(Recomendado)* Incluya al final de la hoja (o en hoja anexa) un **ejemplo de cuadre del asiento** por empleado y por totales — ver sección 3.
 
 Si los importes no cuadran, la contabilización se detiene hasta corregir el origen.
 
@@ -80,15 +85,52 @@ Excel  →  Importar (1 hoja)  →  Revisar en pantalla Nóminas
 
 ## 2. Columnas del Excel y cómo se calculan los campos clave
 
+### 2.0 Estructura del fichero Excel (export gestión de nóminas)
+
+El import **no usa posiciones fijas de columna**: localiza cada dato por el **texto del encabezado** (fila donde aparece **TRABAJADOR** en columna C, normalmente fila 7). El layout habitual del export es:
+
+| Zona | Dónde suele estar | Uso en BC |
+|------|-------------------|-----------|
+| Periodo / tipo paga | Filas 1–3 | Referencia (no se importa como campo) |
+| Empresa y **NIF/CIF** | Fila 4, col. A (`Empresa: … NIF: …`) | Validación CIF (también se revisan filas 5–6, col. A) |
+| **Departamento / centro** | Fila 6 col. A (`Centro: … - …`) **o**, si no hay centro, fila 2 col. D (texto tras el código numérico, p. ej. `DIRECTIVO`, `LA SILLA`, `EL MAL HIJO`) | Código departamento en cabecera de nóminas |
+| **Encabezados de columnas** | Fila 7–11; **TRABAJADOR** en col. **C** | Mapeo de importes |
+| **Datos por empleado** | Desde la fila siguiente (habitual fila 9) | Una fila por trabajador |
+| **Código empleado** | Col. **B** (alternativa: código+ nombre en col. C) | Empleado BC (se crea si no existe) |
+| **Nombre** | Col. **C** | Descripción / alta de empleado |
+
+**Encabezados que el sistema reconoce (entre otros):**
+
+| Encabezado en Excel | Campo importado | Notas |
+|---------------------|-----------------|-------|
+| **TOT. BRUTO** | Devengado | **Obligatorio** |
+| **0999-TRI.IRPF** | IRPF (cuota) | **Usar esta columna para la retención** |
+| **TOTAL.LIQ.** | Banco | Control (cuadre con Personal) |
+| **SS TRAB.** | S.S. Obrero | |
+| **SS EMPRESA** | SS empresa | |
+| **COSTE EMP.** | Coste empresa | Control / detalle |
+| **BASE ACC.** | Enfermedad accidente | |
+| **0030**, **0038**, **0140**, **0209**, **0211**, **0321**, **0599**, **0795**, … | P.P.Ex, Mejora V, Comida, Dietas, etc. | Se guardan; no generan asiento por sí solas |
+| **PROYECTO**, **TAREA640**, **TAREA642** | Proyecto / tareas | Opcionales |
+| Encabezado que empiece por **KMS** | Kms | p. ej. `KMS 0635 KILOM. E` |
+
+**Reglas al preparar el Excel (sin cambiar el programa):**
+
+1. **Cuota IRPF vs bases IRPF:** los exports suelen traer columnas **B.IRPF DIN / ESP / IRR** (bases). BC trata como cuota IRPF cualquier encabezado que contenga **IRPF** y **no** contenga **BASE**. Antes de importar, renombrar esas columnas para incluir **BASE** (ej. `BASE IRPF DIN`). La **cuota** debe quedar solo en **0999-TRI.IRPF**.
+2. **Kilometraje:** renombrar conceptos tipo `0635 KILOM. …` para que el encabezado **empiece por KMS**.
+3. **P.P.EXTRAS** y **0030 P.P.Ex** pueden coexistir; si comparten reglas de detección, prevalece la columna más a la derecha (solo afecta a campos informativos del detalle).
+
+---
+
 ### 2.1 Columnas que se importan del Excel (por empleado)
 
 | Columna Excel (plantilla) | Campo en sistema | ¿Se contabiliza? |
 |---------------------------|------------------|------------------|
 | Código empleado (col. B) | Empleado | — |
-| T. Bruto / Devengado | Devengado | Sí (DEBE) |
-| S.S. Obrero | S.S Obrero | Sí (HABER, en 476) |
-| I.R.P.F. | IRPF | Sí (HABER) |
-| S.S. Empresa | SS empresa | Sí (DEBE + HABER en 476) |
+| **TOT. BRUTO** / T. Bruto | Devengado | Sí (DEBE) |
+| **SS TRAB.** / S.S. Obrero | S.S Obrero | Sí (HABER, en 476) |
+| **0999-TRI.IRPF** (cuota; no `B.IRPF` sin BASE) | IRPF | Sí (HABER) |
+| **SS EMPRESA** / S.S. Empresa | SS empresa | Sí (DEBE + HABER en 476) |
 | Enfermedad / Accidente | Enfermedad Accidente | Sí (contrapartidas) |
 | Bonificación | Bonificación | Sí (HABER) |
 | Bonificación Fundae | Bonificación Fundae | Sí (HABER) |
@@ -327,9 +369,10 @@ Agradeceríamos vuestra confirmación sobre los siguientes aspectos, con el fin 
 
 ### A) Excel y cuadre
 
+- Estructura del export y reglas de encabezados: **documentadas en § 2.0** (fichero ejemplo en `src/Docs/`).
 - ¿El Excel incluirá el **bloque de ejemplo de cuadre** (sección 3) en cada hoja?
-- ¿Quién valida que **Difª = 0** (Banco = Personal) antes de importar?
-- ¿Una importación = **una hoja** = **un departamento**? (así está configurado ahora)
+- ¿Quién valida que **Difª = 0** (Banco = Personal) antes de contabilizar?
+- Una importación = **una hoja** = **un departamento** (comportamiento actual en BC).
 
 ### B) Proyecto, partidas y tareas
 

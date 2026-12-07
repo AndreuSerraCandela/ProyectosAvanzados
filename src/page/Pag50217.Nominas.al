@@ -151,7 +151,7 @@ page 50217 "Nominas"
                     NoSeries: Record "No. Series";
                     Doc: Code[20];
                     LINEA: Integer;
-                    EmpresaNombre: Text[30];
+                    EmpresaNombre: Text;
                     SSProyecto: Decimal;
                     DevengadoProyecto: Decimal;
                 begin
