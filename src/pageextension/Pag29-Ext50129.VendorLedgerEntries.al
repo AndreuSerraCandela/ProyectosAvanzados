@@ -32,7 +32,7 @@ pageextension 50331 "Vendor Ledger Entries Ext" extends "Vendor Ledger Entries"
                 ApplicationArea = All;
                 Caption = 'Liquidar pago';
                 Image = ApplyEntries;
-                ToolTip = 'Liquida el pago de los movimientos de la tabla Proyecto Movimiento Pago vinculados a los movimientos de proveedor seleccionados.';
+                ToolTip = 'Actualiza los importes pagados y pendientes de los proyectos vinculados a las facturas y abonos seleccionados. No registra pagos.';
 
                 trigger OnAction()
                 var
@@ -40,14 +40,18 @@ pageextension 50331 "Vendor Ledger Entries Ext" extends "Vendor Ledger Entries"
                     VendorLedgerEntry: Record "Vendor Ledger Entry";
                 begin
                     CurrPage.SetSelectionFilter(VendorLedgerEntry);
-                    if VendorLedgerEntry.FindSet() then
+                    VendorLedgerEntry.SetFilter("Document Type", '%1|%2', VendorLedgerEntry."Document Type"::Invoice, VendorLedgerEntry."Document Type"::"Credit Memo");
+                    if VendorLedgerEntry.FindSet() then begin
                         repeat
-                            if VendorLedgerEntry.Open then Error('No se puede liquidar el pago de un documento abierto');
-                            if VendorLedgerEntry."Document Type" in [VendorLedgerEntry."Document Type"::Invoice, VendorLedgerEntry."Document Type"::"Credit Memo"] then begin
+                            if VendorLedgerEntry.Open then
+                                GestionPagosProyecto.ActualizarLiquidacionCompra(VendorLedgerEntry)
+                            else begin
                                 VendorLedgerEntry.CalcFields("Amount (LCY)");
                                 GestionPagosProyecto.LiquidarPago(VendorLedgerEntry, VendorLedgerEntry."Amount (LCY)");
                             end;
                         until VendorLedgerEntry.Next() = 0;
+                        CurrPage.Update(false);
+                    end;
                 end;
             }
         }

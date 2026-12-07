@@ -1,6 +1,7 @@
 codeunit 50102 "Gestión Pagos Proyecto"
 {
-    Permissions = tableData "Job Ledger Entry" = rimd, TableData "Job Register" = rimd, TableData "Job Usage Link" = rimd, TableData "Detailed Employee Ledger Entry" = r;
+    Permissions = tableData "Job Ledger Entry" = rimd, TableData "Job Register" = rimd, TableData "Job Usage Link" = rimd, TableData "Detailed Employee Ledger Entry" = r,
+                  tableData "Proyecto Movimiento Pago" = rim;
     // // Evento cuando se registra una línea de factura de compra
     // [EventSubscriber(ObjectType::Table, Database::"Purch. Inv. Line", 'OnAfterInsertEvent', '', false, false)]
     // local procedure OnAfterPurchInvLineInsert(var Rec: Record "Purch. Inv. Line")
@@ -230,101 +231,145 @@ codeunit 50102 "Gestión Pagos Proyecto"
     end;
 
     procedure LiquidarPago(var VendorLedgerEntry: Record "Vendor Ledger Entry"; PaymentAmount: Decimal)
-    var
-        ProyectoFacturaCompra: Record "Proyecto Movimiento Pago";
-        PurchInvLine: Record "Purch. Inv. Line";
-        PurchInvHeader: Record "Purch. Inv. Header";
-        TotalInvoiceAmount: Decimal;
-        TotalAmount: Decimal;
-        ProjectPaymentAmount: Decimal;
-        PurchCrMemoLine: Record "Purch. Cr. Memo Line";
-        jobledgerentry: Record "Job Ledger Entry";
-        Salir: Boolean;
-        JobEntrTemp: Record "Job Ledger Entry" temporary;
-        JobSetup: Record "Jobs Setup";
     begin
-        Salir := false;
+        if ActualizarLiquidacionCompra(VendorLedgerEntry) then
+            exit;
+        LiquidarDocumentoAsociado(VendorLedgerEntry, PaymentAmount);
+    end;
 
+    procedure ActualizarLiquidacionCompra(VendorLedgerEntry: Record "Vendor Ledger Entry"): Boolean
+    var
+        PurchInvHeader: Record "Purch. Inv. Header";
+        PurchInvLine: Record "Purch. Inv. Line";
+        PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr.";
+        PurchCrMemoLine: Record "Purch. Cr. Memo Line";
+        LiquidatedRatio: Decimal;
+        Updated: Boolean;
+    begin
+        if not (VendorLedgerEntry."Document Type" in [VendorLedgerEntry."Document Type"::Invoice, VendorLedgerEntry."Document Type"::"Credit Memo"]) then
+            exit(false);
 
-        Case VendorLedgerEntry."Document Type" of
+        VendorLedgerEntry.SetRange("Date Filter");
+        VendorLedgerEntry.CalcFields("Original Amount", "Remaining Amount");
+        if VendorLedgerEntry."Original Amount" = 0 then
+            exit(false);
+
+        // Saldo acumulado en divisa del documento: incluye las aplicaciones y sus desliquidaciones.
+        // No equivale a un justificante de pago: también incluye abonos y otros ajustes de liquidación.
+        LiquidatedRatio := 1 - VendorLedgerEntry."Remaining Amount" / VendorLedgerEntry."Original Amount";
+        if LiquidatedRatio < 0 then
+            LiquidatedRatio := 0;
+        if LiquidatedRatio > 1 then
+            LiquidatedRatio := 1;
+        case VendorLedgerEntry."Document Type" of
             VendorLedgerEntry."Document Type"::Invoice:
                 begin
-                    PurchInvLine.SetRange("Document No.", VendorLedgerEntry."Document No.");
+                    if not PurchInvHeader.Get(VendorLedgerEntry."Document No.") then
+                        exit(false);
+                    if PurchInvHeader."Pay-to Vendor No." <> VendorLedgerEntry."Vendor No." then
+                        exit(false);
+                    PurchInvLine.SetRange("Document No.", PurchInvHeader."No.");
+                    PurchInvLine.SetFilter("Job No.", '<>%1', '');
                     if PurchInvLine.FindSet() then
                         repeat
-                            TotalInvoiceAmount += PurchInvLine."Amount Including VAT" - PurchInvLine."Retention Amount (IRPF)";
-
+                            if ActualizarLiquidacionLineaCompra(VendorLedgerEntry, PurchInvLine."Line No.", PurchInvLine."Job No.", PurchInvLine."Job Task No.",
+                                PurchInvLine."Job Planning Line No.", PurchInvLine."Amount Including VAT" - PurchInvLine."Retention Amount (IRPF)",
+                                PurchInvLine.Amount, LiquidatedRatio)
+                            then
+                                Updated := true;
                         until PurchInvLine.Next() = 0;
-                    if TotalInvoiceAmount = 0 then
-                        exit;
-                    ProjectPaymentAmount := abs(PaymentAmount / TotalInvoiceAmount);
-                    If ProjectPaymentAmount > 0.9999 then ProjectPaymentAmount := 1;
-                    If ProjectPaymentAmount > 1 then ProjectPaymentAmount := 1;
-                    if PurchInvLine.FindFirst() then
-                        repeat
-                            jobledgerentry.SetRange("Entry Type", jobledgerentry."Entry Type"::Usage);
-                            jobledgerentry.SetRange("Document No.", VendorLedgerEntry."Document No.");
-                            jobledgerentry.SetRange("Document Line No.", PurchInvLine."Line No.");
-                            If jobledgerentry.FindFirst() then begin
-                                ProyectoFacturaCompra.Init();
-                                ProyectoFacturaCompra."Document Type" := ProyectoFacturaCompra."Document Type"::Invoice;
-                                ProyectoFacturaCompra."Document No." := VendorLedgerEntry."Document No.";
-                                ProyectoFacturaCompra."Line No." := PurchInvLine."Line No.";
-                                ProyectoFacturaCompra."Job No." := PurchInvLine."Job No.";
-                                ProyectoFacturaCompra."Job Task No." := PurchInvLine."Job Task No.";
-                                ProyectoFacturaCompra."Job Planning Line No." := PurchInvLine."Job Planning Line No.";
-                                ProyectoFacturaCompra."Vendor No." := VendorLedgerEntry."Vendor No.";
-                                ProyectoFacturaCompra."Entry No." := VendorLedgerEntry."Entry No.";
-                                ProyectoFacturaCompra."Amount Paid" := ProjectPaymentAmount * (PurchInvLine."Amount Including VAT" - PurchInvLine."Retention Amount (IRPF)");
-                                ProyectoFacturaCompra."Base Amount Paid" := ProjectPaymentAmount * PurchInvLine.Amount;
-                                ProyectoFacturaCompra."Job Entry No." := jobledgerentry."Entry No.";
-                                ProyectoFacturaCompra."Job Planning Line No." := PurchInvLine."Job Planning Line No.";
-                                ProyectoFacturaCompra.Producción := jobledgerentry.Producción;
-                                If ProyectoFacturaCompra.Insert(true) Then;
-
-                                Salir := true;
-                            end;
-                        until PurchInvLine.Next() = 0;
-
                 end;
             VendorLedgerEntry."Document Type"::"Credit Memo":
                 begin
-                    TotalInvoiceAmount := 0;
-                    PurchCrMemoLine.SetRange("Document No.", VendorLedgerEntry."Document No.");
+                    if not PurchCrMemoHeader.Get(VendorLedgerEntry."Document No.") then
+                        exit(false);
+                    if PurchCrMemoHeader."Pay-to Vendor No." <> VendorLedgerEntry."Vendor No." then
+                        exit(false);
+                    PurchCrMemoLine.SetRange("Document No.", PurchCrMemoHeader."No.");
+                    PurchCrMemoLine.SetFilter("Job No.", '<>%1', '');
                     if PurchCrMemoLine.FindSet() then
                         repeat
-                            TotalInvoiceAmount += PurchCrMemoLine."Amount Including VAT" - PurchCrMemoLine."Retention Amount (IRPF)";
-                        until PurchCrMemoLine.Next() = 0;
-                    if TotalInvoiceAmount = 0 then
-                        exit;
-                    ProjectPaymentAmount := abs(PaymentAmount / TotalInvoiceAmount);
-                    If ProjectPaymentAmount > 0.9999 then ProjectPaymentAmount := 1;
-                    If ProjectPaymentAmount > 1 then ProjectPaymentAmount := 1;
-                    if PurchCrMemoLine.FindFirst() then
-                        repeat
-                            jobledgerentry.SetRange("Entry Type", jobledgerentry."Entry Type"::Usage);
-                            jobledgerentry.SetRange("Document No.", VendorLedgerEntry."Document No.");
-                            jobledgerentry.SetRange("Document Line No.", PurchCrMemoLine."Line No.");
-                            If jobledgerentry.FindFirst() then begin
-                                ProyectoFacturaCompra.Init();
-                                ProyectoFacturaCompra."Document Type" := ProyectoFacturaCompra."Document Type"::"Credit Memo";
-                                ProyectoFacturaCompra."Document No." := VendorLedgerEntry."Document No.";
-                                ProyectoFacturaCompra."Line No." := PurchCrMemoLine."Line No.";
-                                ProyectoFacturaCompra."Job No." := PurchCrMemoLine."Job No.";
-                                ProyectoFacturaCompra."Job Task No." := PurchCrMemoLine."Job Task No.";
-                                ProyectoFacturaCompra."Job Planning Line No." := PurchCrMemoLine."Job Planning Line No.";
-                                ProyectoFacturaCompra."Vendor No." := VendorLedgerEntry."Vendor No.";
-                                ProyectoFacturaCompra."Entry No." := VendorLedgerEntry."Entry No.";
-                                ProyectoFacturaCompra."Amount Paid" := -ProjectPaymentAmount * (PurchCrMemoLine."Amount Including VAT" - PurchCrMemoLine."Retention Amount (IRPF)");
-                                ProyectoFacturaCompra."Base Amount Paid" := -ProjectPaymentAmount * PurchCrMemoLine.Amount;
-                                ProyectoFacturaCompra."Job Entry No." := jobledgerentry."Entry No.";
-                                ProyectoFacturaCompra."Job Planning Line No." := PurchCrMemoLine."Job Planning Line No.";
-                                ProyectoFacturaCompra.Producción := jobledgerentry.Producción;
-                                If ProyectoFacturaCompra.Insert(true) Then;
-                                Salir := true;
-                            end;
+                            if ActualizarLiquidacionLineaCompra(VendorLedgerEntry, PurchCrMemoLine."Line No.", PurchCrMemoLine."Job No.", PurchCrMemoLine."Job Task No.",
+                                PurchCrMemoLine."Job Planning Line No.", -(PurchCrMemoLine."Amount Including VAT" - PurchCrMemoLine."Retention Amount (IRPF)"),
+                                -PurchCrMemoLine.Amount, LiquidatedRatio)
+                            then
+                                Updated := true;
                         until PurchCrMemoLine.Next() = 0;
                 end;
+        end;
+        exit(Updated);
+    end;
+
+    local procedure ActualizarLiquidacionLineaCompra(VendorLedgerEntry: Record "Vendor Ledger Entry"; LineNo: Integer; JobNo: Code[20]; JobTaskNo: Code[20]; JobPlanningLineNo: Integer; GrossAmount: Decimal; BaseAmount: Decimal; LiquidatedRatio: Decimal): Boolean
+    var
+        JobLedgerEntry: Record "Job Ledger Entry";
+        ProjectPayment: Record "Proyecto Movimiento Pago";
+        PaidAmount: Decimal;
+        BasePaidAmount: Decimal;
+        Exists: Boolean;
+    begin
+        JobLedgerEntry.SetRange("Job No.", JobNo);
+        JobLedgerEntry.SetRange("Job Task No.", JobTaskNo);
+        JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Usage);
+        JobLedgerEntry.SetRange("Document No.", VendorLedgerEntry."Document No.");
+        JobLedgerEntry.SetRange("Document Line No.", LineNo);
+        if not JobLedgerEntry.FindFirst() then
+            exit(false);
+
+        PaidAmount := GrossAmount * LiquidatedRatio;
+        BasePaidAmount := BaseAmount * LiquidatedRatio;
+
+        // Mantener la clave histórica: una fila por línea de compra y movimiento de proveedor.
+        Exists := ProjectPayment.Get(VendorLedgerEntry."Document Type", VendorLedgerEntry."Document No.", LineNo, JobNo, JobPlanningLineNo, VendorLedgerEntry."Entry No.");
+        if not Exists then begin
+            ProjectPayment.Init();
+            ProjectPayment."Document Type" := VendorLedgerEntry."Document Type";
+            ProjectPayment."Document No." := VendorLedgerEntry."Document No.";
+            ProjectPayment."Line No." := LineNo;
+            ProjectPayment."Job No." := JobNo;
+            ProjectPayment."Job Planning Line No." := JobPlanningLineNo;
+            ProjectPayment."Entry No." := VendorLedgerEntry."Entry No.";
+        end;
+        if Exists or (PaidAmount <> 0) or (BasePaidAmount <> 0) then
+            if not Exists or (ProjectPayment."Amount Paid" <> PaidAmount) or (ProjectPayment."Base Amount Paid" <> BasePaidAmount) or
+                (ProjectPayment."Posted Document No." <> VendorLedgerEntry."Document No.") or (ProjectPayment."Job Entry No." <> JobLedgerEntry."Entry No.") or
+                (ProjectPayment."Vendor No." <> VendorLedgerEntry."Vendor No.") or (ProjectPayment."Job Task No." <> JobTaskNo)
+            then begin
+                ProjectPayment."Job Task No." := JobTaskNo;
+                ProjectPayment."Job Entry No." := JobLedgerEntry."Entry No.";
+                ProjectPayment."Vendor No." := VendorLedgerEntry."Vendor No.";
+                ProjectPayment."Posted Document No." := VendorLedgerEntry."Document No.";
+                ProjectPayment.Producción := JobLedgerEntry.Producción;
+                ProjectPayment."Amount Paid" := PaidAmount;
+                ProjectPayment."Base Amount Paid" := BasePaidAmount;
+                // Reflejar una liquidación registrada no crea una asignación manual ni exige reabrir el proyecto.
+                if Exists then
+                    ProjectPayment.Modify(false)
+                else
+                    ProjectPayment.Insert(false);
+            end;
+
+        JobLedgerEntry.CalcFields("Amount Paid", "Base Amount Paid");
+        if (JobLedgerEntry."Amount Pending" <> JobLedgerEntry."Bruto Factura" - JobLedgerEntry."Amount Paid") or
+            (JobLedgerEntry."Base Amount Pending" <> JobLedgerEntry."Neto Factura" - JobLedgerEntry."Base Amount Paid")
+        then begin
+            JobLedgerEntry."Amount Pending" := JobLedgerEntry."Bruto Factura" - JobLedgerEntry."Amount Paid";
+            JobLedgerEntry."Base Amount Pending" := JobLedgerEntry."Neto Factura" - JobLedgerEntry."Base Amount Paid";
+            JobLedgerEntry.Modify(false);
+        end;
+        exit(true);
+    end;
+
+    local procedure LiquidarDocumentoAsociado(var VendorLedgerEntry: Record "Vendor Ledger Entry"; PaymentAmount: Decimal)
+    var
+        ProyectoFacturaCompra: Record "Proyecto Movimiento Pago";
+        PurchInvLine: Record "Purch. Inv. Line";
+        TotalInvoiceAmount: Decimal;
+        ProjectPaymentAmount: Decimal;
+        JobLedgerEntry: Record "Job Ledger Entry";
+        Salir: Boolean;
+    begin
+        Case VendorLedgerEntry."Document Type" of
             VendorLedgerEntry."Document Type"::Bill:
                 begin
                     TotalInvoiceAmount := 0;
@@ -415,18 +460,20 @@ codeunit 50102 "Gestión Pagos Proyecto"
     var
         VendorLedgerEntry: Record "Vendor Ledger Entry";
     begin
-        // Solo procesar aplicaciones de pago
-        if (Rec."Entry Type" <> Rec."Entry Type"::Application) or Rec.Unapplied then begin
-            If not VendorLedgerEntry.Get(Rec."Vendor Ledger Entry No.") then
-                exit;
-            if VendorLedgerEntry."Document Type" <> VendorLedgerEntry."Document Type"::Bill then
+        if Rec.IsTemporary() or (Rec.Amount = 0) then
+            exit;
+        if not VendorLedgerEntry.Get(Rec."Vendor Ledger Entry No.") then
+            exit;
+
+        if Rec."Entry Type" <> Rec."Entry Type"::"Initial Entry" then
+            if ActualizarLiquidacionCompra(VendorLedgerEntry) then
                 exit;
 
-        end;
-        If VendorLedgerEntry.Get(Rec."Vendor Ledger Entry No.")
+        // Conservar el circuito anterior para efectos y para documentos asociados manualmente.
+        if (VendorLedgerEntry."Document Type" = VendorLedgerEntry."Document Type"::Bill) or
+            ((Rec."Entry Type" = Rec."Entry Type"::Application) and not Rec.Unapplied)
         then
-            LiquidarPago(VendorLedgerEntry, -Rec.Amount);
-
+            LiquidarDocumentoAsociado(VendorLedgerEntry, -Rec.Amount);
     end;
 
     // Procedimiento para crear asignación manual desde línea de compra

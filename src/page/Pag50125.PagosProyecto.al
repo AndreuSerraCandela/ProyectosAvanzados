@@ -163,7 +163,7 @@ page 50125 "Pagos Proyecto"
             {
                 ApplicationArea = All;
                 Caption = 'Ver Pagos';
-                ToolTip = 'Muestra los pagos realizados para esta factura';
+                ToolTip = 'Muestra las aplicaciones vigentes del documento en proveedor, incluidos los pagos y los abonos.';
                 Image = Payment;
 
                 trigger OnAction()
@@ -397,15 +397,19 @@ page 50125 "Pagos Proyecto"
             exit;
         end;
 
-        VendorLedgerEntry.SetRange("Document Type", VendorLedgerEntry."Document Type"::Invoice);
+        if Rec."Document Type" = Rec."Document Type"::"Credit Memo" then
+            VendorLedgerEntry.SetRange("Document Type", VendorLedgerEntry."Document Type"::"Credit Memo")
+        else
+            VendorLedgerEntry.SetRange("Document Type", VendorLedgerEntry."Document Type"::Invoice);
         VendorLedgerEntry.SetRange("Document No.", Rec."Posted Document No.");
         VendorLedgerEntry.SetRange("Vendor No.", Rec."Vendor No.");
+        if (Rec."Entry No." <> 0) and (Rec."Document Type" in [Rec."Document Type"::Invoice, Rec."Document Type"::"Credit Memo"]) then
+            VendorLedgerEntry.SetRange("Entry No.", Rec."Entry No.");
 
         if VendorLedgerEntry.FindFirst() then begin
             DetailedVendorLedgEntry.SetRange("Vendor Ledger Entry No.", VendorLedgerEntry."Entry No.");
             DetailedVendorLedgEntry.SetRange("Entry Type", DetailedVendorLedgEntry."Entry Type"::Application);
             DetailedVendorLedgEntry.SetRange(Unapplied, false);
-            DetailedVendorLedgEntry.SetFilter(Amount, '<0'); // Pagos
 
             if DetailedVendorLedgEntry.FindSet() then begin
                 PaymentEntryPage.SetTableView(DetailedVendorLedgEntry);

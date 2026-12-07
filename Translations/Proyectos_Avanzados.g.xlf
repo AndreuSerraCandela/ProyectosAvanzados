@@ -3594,7 +3594,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Pagos Proyecto - Action VerLíneasProyecto - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4006525853 - Action 1796811557 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Muestra los pagos realizados para esta factura</source>
+          <source>Muestra las aplicaciones vigentes del documento en proveedor, incluidos los pagos y los abonos.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Pagos Proyecto - Action VerPagos - Property ToolTip</note>
         </trans-unit>
@@ -5494,7 +5494,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Vendor Ledger Entries Ext - Action AsociarDocumentoLiquidar - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3152102566 - Action 890950834 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1567633909">
-          <source>Liquida el pago de los movimientos de la tabla Proyecto Movimiento Pago vinculados a los movimientos de proveedor seleccionados.</source>
+          <source>Actualiza los importes pagados y pendientes de los proyectos vinculados a las facturas y abonos seleccionados. No registra pagos.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Vendor Ledger Entries Ext - Action LiquidarPago - Property ToolTip</note>
         </trans-unit>
