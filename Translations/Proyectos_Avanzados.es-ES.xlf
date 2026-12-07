@@ -5,179 +5,179 @@
   <file datatype="xml" source-language="en-US" target-language="es-ES" original="Proyectos_Avanzados">
     <body>
       <group id="body">
-        <trans-unit id="Table 1688387893 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 1688387893 - Property 2879900210" xml:space="preserve">
           <source>BePremiere Cost Close Case</source>
           <target>Expediente de liquidación de coste de BePremiere</target>
         </trans-unit>
-        <trans-unit id="Table 1688387893 - NamedType 693885401" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 1688387893 - NamedType 693885401" xml:space="preserve">
           <source>You cannot change the project of a cost close case.</source>
           <target>No se puede cambiar el proyecto de un expediente de liquidación de coste.</target>
         </trans-unit>
-        <trans-unit id="Table 1688387893 - NamedType 1376688189" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 1688387893 - NamedType 1376688189" xml:space="preserve">
           <source>The project linked to the cost close case no longer exists.</source>
           <target>Ya no existe el proyecto vinculado al expediente de liquidación de coste.</target>
         </trans-unit>
-        <trans-unit id="Table 1688387893 - Field 2690893824 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 1688387893 - Field 2690893824 - Property 2879900210" xml:space="preserve">
           <source>Cost Cut-off Date</source>
           <target>Fecha de corte del coste</target>
         </trans-unit>
-        <trans-unit id="Table 1688387893 - Field 2195786349 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 1688387893 - Field 2195786349 - Property 2879900210" xml:space="preserve">
           <source>Project Description</source>
           <target>Descripción del proyecto</target>
         </trans-unit>
-        <trans-unit id="Table 1688387893 - Field 2017693284 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 1688387893 - Field 2017693284 - Property 2879900210" xml:space="preserve">
           <source>Project ID</source>
           <target>Id. de proyecto</target>
         </trans-unit>
-        <trans-unit id="Table 1688387893 - Field 863923670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 1688387893 - Field 863923670 - Property 2879900210" xml:space="preserve">
           <source>Project No.</source>
           <target>N.º de proyecto</target>
         </trans-unit>
-        <trans-unit id="Table 3399549708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 3399549708 - Property 2879900210" xml:space="preserve">
           <source>BePremiere Cost Close Setup</source>
           <target>Configuración de liquidación de coste de BePremiere</target>
         </trans-unit>
-        <trans-unit id="Table 3399549708 - Field 2891538263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 3399549708 - Field 2891538263 - Property 2879900210" xml:space="preserve">
           <source>Enable Cost Close</source>
           <target>Activar liquidación de coste</target>
         </trans-unit>
-        <trans-unit id="Table 3399549708 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 3399549708 - Field 1663593181 - Property 2879900210" xml:space="preserve">
           <source>Primary Key</source>
           <target>Clave principal</target>
         </trans-unit>
-        <trans-unit id="Codeunit 2200031225 - NamedType 3791449231" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 2200031225 - NamedType 3791449231" xml:space="preserve">
           <source>BePremiere Cost Close is not enabled for this company.</source>
           <target>La liquidación de coste de BePremiere no está activada en esta empresa.</target>
         </trans-unit>
-        <trans-unit id="Codeunit 2200031225 - NamedType 1376688189" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 2200031225 - NamedType 1376688189" xml:space="preserve">
           <source>The project linked to the cost close case no longer exists.</source>
           <target>Ya no existe el proyecto vinculado al expediente de liquidación de coste.</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Property 2879900210" xml:space="preserve">
           <source>BePremiere Cost Close Case</source>
           <target>Expediente de liquidación de coste de BePremiere</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Control 2445482498 - Property 2879900210" xml:space="preserve">
           <source>General</source>
           <target>General</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Control 2690893824 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Control 2690893824 - Property 1295455071" xml:space="preserve">
           <source>Specifies the last posting date included in the live cost reconciliation.</source>
           <target>Indica la última fecha de registro incluida en la conciliación de coste. El importe se calcula sobre los movimientos actuales.</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Control 2195786349 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Control 2195786349 - Property 1295455071" xml:space="preserve">
           <source>Specifies the description of the linked project.</source>
           <target>Indica la descripción del proyecto vinculado.</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Control 863923670 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Control 863923670 - Property 1295455071" xml:space="preserve">
           <source>Specifies the project linked to the cost close case.</source>
           <target>Indica el proyecto vinculado al expediente de liquidación de coste.</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Control 2151650345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Control 2151650345 - Property 2879900210" xml:space="preserve">
           <source>Source Reconciliation</source>
           <target>Conciliación con el origen</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Control 3570939254 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Control 3570939254 - Property 1295455071" xml:space="preserve">
           <source>Specifies the signed local-currency cost of the project usage entries up to the cut-off date. This is not approved or paid cost.</source>
           <target>Indica la suma con signo, en moneda local, de los movimientos de uso del proyecto hasta la fecha de corte. No indica el coste acreditado ni el pagado.</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Control 3570939254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Control 3570939254 - Property 2879900210" xml:space="preserve">
           <source>Posted Cost (LCY)</source>
           <target>Coste registrado (DL)</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Control 607771630 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Control 607771630 - Property 1295455071" xml:space="preserve">
           <source>Specifies the number of project usage entries included in the reconciliation.</source>
           <target>Indica cuántos movimientos de uso del proyecto se incluyen en la conciliación.</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Control 607771630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Control 607771630 - Property 2879900210" xml:space="preserve">
           <source>Source Entry Count</source>
           <target>N.º de movimientos de origen</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Action 1757060769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Action 1757060769 - Property 1295455071" xml:space="preserve">
           <source>Open the project usage entries included in the reconciliation.</source>
           <target>Abre los movimientos de uso del proyecto incluidos en la conciliación.</target>
         </trans-unit>
-        <trans-unit id="Page 1688387893 - Action 1757060769 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1688387893 - Action 1757060769 - Property 2879900210" xml:space="preserve">
           <source>Source Entries</source>
           <target>Movimientos de origen</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - Property 2879900210" xml:space="preserve">
           <source>BePremiere Cost Close Source Entries</source>
           <target>Movimientos de origen de liquidación de coste de BePremiere</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - NamedType 300919773" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - NamedType 300919773" xml:space="preserve">
           <source>Open the source entries from a cost close case.</source>
           <target>Abre los movimientos de origen desde un expediente de liquidación de coste.</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - Control 3461834954 - Property 1295455071" xml:space="preserve">
           <source>Specifies the description recorded on the source entry.</source>
           <target>Indica la descripción del movimiento de origen.</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - Control 2480638018 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - Control 2480638018 - Property 1295455071" xml:space="preserve">
           <source>Specifies the document line number recorded on the source entry, when available.</source>
           <target>Indica el número de línea del documento, si consta en el movimiento de origen.</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - Control 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - Control 486908828 - Property 1295455071" xml:space="preserve">
           <source>Specifies the document number recorded on the source entry.</source>
           <target>Indica el número de documento del movimiento de origen.</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - Control 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - Control 883711285 - Property 1295455071" xml:space="preserve">
           <source>Specifies the unique number of the project ledger entry.</source>
           <target>Indica el número único del movimiento de proyecto.</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - Control 561421623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - Control 561421623 - Property 1295455071" xml:space="preserve">
           <source>Specifies the project task to which the cost was posted.</source>
           <target>Indica la tarea del proyecto a la que se imputó el coste.</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - Control 3710982960 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - Control 3710982960 - Property 1295455071" xml:space="preserve">
           <source>Specifies the date on which the usage was posted.</source>
           <target>Indica la fecha de registro del movimiento de uso.</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - Control 4172042866 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - Control 4172042866 - Property 1295455071" xml:space="preserve">
           <source>Specifies the signed cost recorded in local currency.</source>
           <target>Indica el coste registrado con su signo en moneda local.</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - Action 1647454705 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - Action 1647454705 - Property 1295455071" xml:space="preserve">
           <source>Find the related entries and posted documents by document number and posting date.</source>
           <target>Busca los movimientos y documentos registrados por número de documento y fecha de registro.</target>
         </trans-unit>
-        <trans-unit id="Page 1262504695 - Action 1647454705 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1262504695 - Action 1647454705 - Property 2879900210" xml:space="preserve">
           <source>Find Source Document</source>
           <target>Buscar documento de origen</target>
         </trans-unit>
-        <trans-unit id="Page 3399549708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 3399549708 - Property 2879900210" xml:space="preserve">
           <source>BePremiere Cost Close Setup</source>
           <target>Configuración de liquidación de coste de BePremiere</target>
         </trans-unit>
-        <trans-unit id="Page 3399549708 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 3399549708 - Control 2445482498 - Property 2879900210" xml:space="preserve">
           <source>General</source>
           <target>General</target>
         </trans-unit>
-        <trans-unit id="Page 3399549708 - Control 2891538263 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 3399549708 - Control 2891538263 - Property 1295455071" xml:space="preserve">
           <source>Specifies whether cost close is available in this company.</source>
           <target>Indica si la liquidación de coste está disponible en esta empresa.</target>
         </trans-unit>
-        <trans-unit id="PageExtension 1863770389 - Action 1607993437 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+        <trans-unit id="PageExtension 1863770389 - Action 1607993437 - Property 1295455071" xml:space="preserve" al-object-target="Page 4010542053">
           <source>Open or create the cost close case for this project.</source>
           <target>Abre o crea el expediente de liquidación de coste del proyecto.</target>
         </trans-unit>
-        <trans-unit id="PageExtension 1863770389 - Action 1607993437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+        <trans-unit id="PageExtension 1863770389 - Action 1607993437 - Property 2879900210" xml:space="preserve" al-object-target="Page 4010542053">
           <source>Cost Close Case</source>
           <target>Expediente de liquidación de coste</target>
         </trans-unit>
-        <trans-unit id="PageExtension 3078122788 - Action 3917332756 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2556642749">
+        <trans-unit id="PageExtension 3078122788 - Action 3917332756 - Property 1295455071" xml:space="preserve" al-object-target="Page 2556642749">
           <source>Configure whether BePremiere Cost Close is available in this company.</source>
           <target>Configura si la liquidación de coste de BePremiere está disponible en esta empresa.</target>
         </trans-unit>
-        <trans-unit id="PageExtension 3078122788 - Action 3917332756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2556642749">
+        <trans-unit id="PageExtension 3078122788 - Action 3917332756 - Property 2879900210" xml:space="preserve" al-object-target="Page 2556642749">
           <source>BePremiere Cost Close Setup</source>
           <target>Configuración de liquidación de coste de BePremiere</target>
         </trans-unit>
-        <trans-unit id="PermissionSet 987730188 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="PermissionSet 987730188 - Property 2879900210" xml:space="preserve">
           <source>BePremiere Cost Close Administrator</source>
           <target>Administrador de liquidación de coste de BePremiere</target>
         </trans-unit>
-        <trans-unit id="PermissionSet 327893274 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="PermissionSet 327893274 - Property 2879900210" xml:space="preserve">
           <source>BePremiere Cost Close User</source>
           <target>Usuario de liquidación de coste de BePremiere</target>
         </trans-unit>
