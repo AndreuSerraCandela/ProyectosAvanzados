@@ -691,7 +691,8 @@ codeunit 50102 "Gestión Pagos Proyecto"
         EmplEntry.SetRange("Document No.", EmployeeLedgerEntryPayment."Document No.");
         EmplEntry.SetRange("Posting Date", EmployeeLedgerEntryPayment."Posting Date");
         EmplEntry.SetRange("Tipo Mov. Empleado", EmplEntry."Tipo Mov. Empleado"::IRPF);
-        EmplEntry.FindFirst();
+        if not EmplEntry.FindFirst() then
+            exit(0);
         EmplEntry.CalcFields("Amount");
         Exit(Abs(EmplEntry.Amount));
     end;
