@@ -14,10 +14,18 @@
 
 ### Siguiente paso exacto
 
-1. Iniciar **F1**: expediente por obra y conciliación con los movimientos de origen. Verificar primero los **100.000 € registrados** en el piloto; completar después los 24.000 € que faltan en [DECISIONES.md](DECISIONES.md). **124.000 €**, **117.000 €** y **121.280 €** son importes esperados, no verificados.
+1. Continuar con **F1b**: configurar la equivalencia por capítulo/partida, conservar visibles los movimientos sin equivalencia y completar los 24.000 € ficticios que faltan en [DECISIONES.md](DECISIONES.md). Partir del expediente ya creado, sin volver a registrar los cuatro movimientos de F1a. **124.000 €**, **117.000 €** y **121.280 €** son importes esperados, no verificados.
 2. Por separado, reproducir `REG-06` con otra factura ficticia y obtener la pila de vista previa. No repetir `N260035`, `BP-F0-PAG-EMP` ni los pagos ya registrados. Las variantes con impuestos, divisa o efectos, el circuito bancario y el pago de una nómina con IRPF siguen sin probarse.
 
 **Publicación:** 1.0.3.71 se instaló desde Administración de extensiones, **Versión actual / Agregar**. El usuario usa F6 con el perfil AL `UP_AFFILMS_290926`; para 1.0.3.72 se comprobó la versión instalada, no el modo de sincronización utilizado. El `startupCompany` corresponde al nombre interno `029 Noche Cerrada La Película`; BC muestra `029 La Noche Cerrada La Película`. No se modificó el perfil.
+
+## F1a — Expediente y detalle de origen
+
+- **Implementación:** `2799379`, **1.0.3.73**. Expediente único por proyecto, corte editable, detalle y total de uso en moneda local. Módulo opcional, desactivado por defecto y sin cambios en el registro existente. Sin BeConnect, reglas ICAA, evidencias de pago ni dossier en este incremento.
+- **Compilación:** BC 27.5 y 29.1 ES, 0 errores y 35 avisos de compilador en cada uno. CodeCop, UICop y PerTenantExtensionCop no señalaron archivos nuevos. AppSourceCop bloqueado por metadatos y rango PTE de la app (véase D-07). Se cotejaron 44 textos nuevos en es-ES.
+- **Artefacto de sandbox:** `MaybeCloud_Proyectos_Avanzados_1.0.3.73.app` en `%TEMP%\BePremiere-F0-29.1-30c5ed4`, SHA-256 `8366FA1814252E759D0C7175386F0FD00E1F90EC261D64AB9ECC36B156D04C20`. Instalación PTE completada en `UP_AFFILMS_290926` el 07/12/2026 con **Versión actual / Agregar**, sin buzón ni producción.
+- **Verificación funcional:** activado solo en la empresa piloto `029 La Noche Cerrada La Película`. `BP-LIQ-PILOTO` conservó el mismo expediente al cerrarlo y reabrirlo. Corte del 06/12/2026: 0 € y 0 movimientos; corte restaurado al 07/12/2026: **100.000 € de coste registrado y cuatro movimientos**. La factura y la nómina se localizaron mediante la navegación estándar. Véanse `LIQ-01` y `LIQ-02`.
+- **Incidencia de localización:** la sesión muestra en inglés los textos nuevos del módulo pese a que el paquete contiene el catálogo es-ES. Pendiente de diagnosticar y verificar antes de dar por cerrada la traducción en BC.
 
 ## Fases
 
