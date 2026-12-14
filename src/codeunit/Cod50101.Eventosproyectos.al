@@ -516,6 +516,15 @@ codeunit 50302 "Eventos-proyectos"
 
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Jnl.-Post Line", OnBeforeJobLedgEntryInsert, '', false, false)]
+    local procedure OnBeforeJobLedgEntryInsert(var JobLedgerEntry: Record "Job Ledger Entry"; JobJournalLine: Record "Job Journal Line")
+    var
+        ExistingJLE: Record "Job Ledger Entry";
+    begin
+        while ExistingJLE.Get(JobLedgerEntry."Entry No.") do
+            JobLedgerEntry."Entry No." := JobLedgerEntry.GetNextEntryNo();
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Jnl.-Post Line", OnAfterRunCode, '', false, false)]
     local procedure OnAfterRunCode(var JobJournalLine: Record "Job Journal Line"; var JobLedgEntryNo: Integer; var JobRegister: Record "Job Register"; var NextEntryNo: Integer)
     var

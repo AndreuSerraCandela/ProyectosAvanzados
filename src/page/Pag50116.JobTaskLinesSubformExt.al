@@ -100,7 +100,8 @@ page 50116 "Job Task Lines Subform Ext"
                 field("WIP %"; Rec."WIP %")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the WIP % field.';
+                    Caption = 'WIP %', Comment = 'es-ES: % obra en curso';
+                    ToolTip = 'Specifies the work-in-process percentage for the project task.', Comment = 'es-ES: Indica el porcentaje de obra en curso de la tarea de proyecto.';
                 }
                 field("Venta Inicial"; Rec."Venta Inicial")
                 {
@@ -117,7 +118,8 @@ page 50116 "Job Task Lines Subform Ext"
                 field("Coste Forecast"; Rec."Coste Forecast")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Coste Forecast field.';
+                    Caption = 'Forecast cost', Comment = 'es-ES: Coste previsto';
+                    ToolTip = 'Shows the cost of the task in the project forecast version.', Comment = 'es-ES: Muestra el coste de la tarea en la versión de previsión del proyecto.';
                     Editable = false;
                 }
                 field("Importe Comprometido"; Rec."Importe Comprometido")

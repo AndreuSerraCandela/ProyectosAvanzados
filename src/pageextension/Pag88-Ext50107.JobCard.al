@@ -310,7 +310,8 @@ pageextension 50307 "JobCard" extends "Job Card" //88
             action("Actualizar Total Cost")
             {
                 ApplicationArea = All;
-                Caption = 'Actualizar Total Cost';
+                Caption = 'Update total cost', Comment = 'es-ES: Actualizar coste total';
+                ToolTip = 'Recalculates the cost of planning lines with a unit cost but no total cost.', Comment = 'es-ES: Recalcula el coste de las líneas de planificación que tienen coste unitario pero no coste total.';
                 Image = Calculate;
                 trigger OnAction()
                 var

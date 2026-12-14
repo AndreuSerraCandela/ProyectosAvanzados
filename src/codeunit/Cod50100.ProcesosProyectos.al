@@ -2575,10 +2575,9 @@ codeunit 50301 "ProcesosProyectos"
                             // Si NetoFactura+BrutoFactura no es 0, creo el Movimiento de Proyecto con el NetoFactura y el BrutoFactura
                             if NetoFactura + BrutoFactura <> 0 then begin
                                 JobLedgerEntry.Reset();
-                                if JobLedgerEntry.FindLast() then
-                                    LineNo := JobLedgerEntry."Entry No." + 1
-                                else
-                                    LineNo := 1;
+                                LineNo := JobLedgerEntry.GetNextEntryNo();
+                                while JobLedgerEntry.Get(LineNo) do
+                                    LineNo := JobLedgerEntry.GetNextEntryNo();
                                 if Desde = 0 Then Desde := LineNo;
                                 JobLedgerEntry.Init();
                                 JobLedgerEntry."Entry No." := LineNo;
@@ -4519,10 +4518,13 @@ Fila: Integer)
     local procedure GetNextJobLedgerEntryNoNomina(): Integer
     var
         JobLedgerEntry: Record "Job Ledger Entry";
+        ExistingJLE: Record "Job Ledger Entry";
+        NextNo: Integer;
     begin
-        if JobLedgerEntry.FindLast() then
-            exit(JobLedgerEntry."Entry No." + 1);
-        exit(1);
+        NextNo := JobLedgerEntry.GetNextEntryNo();
+        while ExistingJLE.Get(NextNo) do
+            NextNo := JobLedgerEntry.GetNextEntryNo();
+        exit(NextNo);
     end;
 
     /// <summary>
